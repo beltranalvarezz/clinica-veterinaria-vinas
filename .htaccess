@@ -1,0 +1,6 @@
+# Solo se usa si la web se aloja en un servidor Apache (en GitHub Pages el HTTPS ya es obligatorio)
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+ErrorDocument 404 /404.html
