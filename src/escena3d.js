@@ -73,12 +73,18 @@ const brillante = c => new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.1
 const plano = c => new THREE.MeshBasicMaterial({ color: c });
 
 const M = {
-  perro: pelo(0xE3A85E, 0xFFE2B0),
-  perroOscuro: pelo(0x8A5A33, 0xD9A473),
-  crema: pelo(0xFBEEDB, 0xFFFFFF),
-  gato: pelo(0x7A7068, 0xC9C0B8),
-  gatoOscuro: pelo(0x544B45, 0x9A8F87),
-  gatoCrema: pelo(0xEDE6DB, 0xFFFFFF),
+  perro: pelo(0xD07A3D, 0xFFC28A),
+  perroMancha: pelo(0xB95A2E, 0xE89A66),
+  perroClaro: pelo(0xF2C08A, 0xFFF0DC),
+  cejas: pelo(0x8E4220, 0xC9774A),
+  collar: plastico(0x2E2E2E, 0.35),
+  bocaInterior: plastico(0x6E2224, 0.6),
+  irisPerro: brillante(0x5A3015),
+  esclera: brillante(0xFFFFFF),
+  gato: pelo(0x5A5A5A, 0xB8B8B8),
+  gatoBlanco: pelo(0xE0E0E0, 0xFFFFFF),
+  irisGato: brillante(0xC9C21E),
+  rosaOreja: plastico(0xF3A5B5, 0.55),
   negro: brillante(0x231A15),
   rosa: plastico(0xEE7F86, 0.5),
   rosaSuave: new THREE.MeshStandardMaterial({ color: 0xF59C9C, roughness: 0.8, transparent: true, opacity: 0.55 }),
@@ -150,16 +156,20 @@ function tubo(padre, mat, pts, r) {
   [pts[0], pts[pts.length - 1]].forEach(p => bola(padre, mat, r, p));
   return m;
 }
-function ojo(padre, x, y, z, r, iris) {
+function ojo(padre, x, y, z, r, { esclera = false, iris = null, pupila = 0.5 } = {}) {
   const g = grupo(padre, [x, y, z]);
-  if (iris) {
+  if (esclera) {
+    bola(g, M.esclera, r, [0, 0, 0], [0.95, 1.12, 0.6]);
+    bola(g, iris, r * 0.72, [0, -r * 0.04, r * 0.22], [1, 1.08, 0.6]);
+    bola(g, M.negro, r * 0.42, [0, -r * 0.04, r * 0.5], [1, 1.08, 0.5]);
+  } else if (iris) {
     bola(g, iris, r, [0, 0, 0], [1, 1.12, 0.62]);
-    bola(g, M.negro, r, [0, 0, r * 0.32], [0.34, 0.95, 0.5]);
+    bola(g, M.negro, r * pupila, [0, 0, r * 0.38], [1, 1.15, 0.55]);
   } else {
     bola(g, M.negro, r, [0, 0, 0], [0.92, 1.15, 0.62]);
   }
-  bola(g, M.blanco, r * 0.3, [-r * 0.28, r * 0.42, r * 0.5]).castShadow = false;
-  bola(g, M.blanco, r * 0.14, [r * 0.3, -r * 0.3, r * 0.55]).castShadow = false;
+  bola(g, M.blanco, r * 0.3, [-r * 0.28, r * 0.38, r * 0.66]).castShadow = false;
+  bola(g, M.blanco, r * 0.14, [r * 0.3, -r * 0.3, r * 0.68]).castShadow = false;
   return g;
 }
 
@@ -179,59 +189,71 @@ const corazonGeo = (() => {
 })();
 
 /* ======================= PERRO ======================= */
+// Según la hoja de personaje: canela #D07A3D, manchas y orejas #B95A2E, claro #F2C08A,
+// collar #2E2E2E con chapa plateada #B8B8B8, nariz negra grande y boca abierta feliz.
 function crearPerro() {
   const raiz = new THREE.Group();
-  const salto = grupo(raiz);              // se mueve al saltar
-  const torso = grupo(salto);             // respira
+  const salto = grupo(raiz);
+  const torso = grupo(salto);
 
-  bola(torso, M.perro, 0.62, [0, 0.72, 0], [1, 1.12, 0.95]);
-  bola(torso, M.crema, 0.44, [0, 0.8, 0.31], [0.9, 1.05, 0.62]);
+  // cuerpo sentado
+  bola(torso, M.perro, 0.6, [0, 0.74, -0.02], [1, 1.18, 0.95]);
+  bola(torso, M.perroClaro, 0.42, [0, 0.82, 0.3], [0.86, 1.08, 0.6]);           // pecho
+  bola(torso, M.perroMancha, 0.36, [-0.42, 0.88, -0.12], [0.5, 0.75, 0.62]);     // mancha costado
+  bola(torso, M.perroMancha, 0.3, [0.3, 1.05, -0.38], [0.7, 0.55, 0.5]);         // mancha lomo
+  // pelo esponjoso del pecho (gorguera suave)
+  [[0, 1.0, 0.42, 0.2], [-0.14, 0.94, 0.4, 0.15], [0.14, 0.94, 0.4, 0.15], [0, 0.82, 0.47, 0.15]].forEach(([x, y, z, r]) => bola(torso, M.perroClaro, r, [x, y, z], [1, 1.05, 0.7]));
   for (const s of [-1, 1]) {
-    bola(torso, M.perro, 0.34, [s * 0.43, 0.32, -0.02], [0.8, 0.76, 1.15]);
-    bola(torso, M.crema, 0.17, [s * 0.5, 0.08, 0.34], [1, 0.55, 1.5]);
-    capsula(torso, M.perro, 0.135, 0.42, [s * 0.23, 0.38, 0.38]);
-    bola(torso, M.crema, 0.16, [s * 0.23, 0.1, 0.47], [1, 0.62, 1.25]);
+    bola(torso, s < 0 ? M.perro : M.perroMancha, 0.35, [s * 0.42, 0.33, -0.04], [0.8, 0.78, 1.18]); // muslos
+    bola(torso, M.perroClaro, 0.17, [s * 0.5, 0.08, 0.34], [1, 0.55, 1.5]);      // patas traseras
+    capsula(torso, M.perro, 0.13, 0.5, [s * 0.22, 0.4, 0.38]);                    // patas delanteras
+    bola(torso, M.perroClaro, 0.165, [s * 0.22, 0.1, 0.48], [1, 0.62, 1.25]);
+    for (const k of [-1, 0, 1]) bola(torso, M.perroMancha, 0.022, [s * 0.22 + k * 0.06, 0.12, 0.66], [1, 1.4, 0.6]).castShadow = false; // deditos
   }
-  // collar con chapa
-  const collar = sombras(new THREE.Mesh(new THREE.TorusGeometry(0.37, 0.075, 18, 64), M.teja));
-  collar.position.set(0, 1.2, 0.05); collar.rotation.x = Math.PI / 2 - 0.22;
+  // collar negro con chapa
+  const collar = sombras(new THREE.Mesh(new THREE.TorusGeometry(0.37, 0.07, 18, 64), M.collar));
+  collar.position.set(0, 1.22, 0.05); collar.rotation.x = Math.PI / 2 - 0.22;
   torso.add(collar);
-  const chapa = sombras(new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.035, 40), M.oro));
-  chapa.position.set(0, 1.02, 0.43); chapa.rotation.x = Math.PI / 2 - 0.25;
+  const hebilla = sombras(new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.1, 0.04), M.metal));
+  hebilla.position.set(0, 1.13, 0.42); hebilla.rotation.x = -0.25;
+  torso.add(hebilla);
+  const chapa = sombras(new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.03, 40), M.metal));
+  chapa.position.set(0, 0.98, 0.47); chapa.rotation.x = Math.PI / 2 - 0.25;
   torso.add(chapa);
 
-  // cola
+  // cola con plumero
   const cola = grupo(torso, [0, 0.32, -0.55]);
-  capsula(cola, M.perro, 0.085, 0.42, [0, 0.22, -0.12], [-0.55, 0, 0]);
-  bola(cola, M.crema, 0.09, [0, 0.43, -0.25]);
+  capsula(cola, M.perro, 0.1, 0.4, [0, 0.22, -0.12], [-0.55, 0, 0]);
+  bola(cola, M.perroClaro, 0.12, [0, 0.44, -0.26], [0.9, 1.3, 0.9], [-0.55, 0, 0]);
 
   // cabeza
-  const cabeza = grupo(torso, [0, 1.64, 0.06]);
-  bola(cabeza, M.perro, 0.58, [0, 0, 0], [1.08, 0.95, 0.98]);
-  bola(cabeza, M.crema, 0.2, [0, 0.25, 0.4], [0.62, 1.05, 0.5]);
-  bola(cabeza, M.crema, 0.3, [0, -0.17, 0.44], [1.15, 0.78, 0.85]);
-  bola(cabeza, M.negro, 0.105, [0, -0.06, 0.7], [1.35, 0.9, 0.9]);
-  bola(cabeza, M.blanco, 0.03, [-0.035, -0.015, 0.79]).castShadow = false;
-  for (const s of [-1, 1]) {
-    const sonrisa = new THREE.Mesh(new THREE.TorusGeometry(0.085, 0.017, 10, 28, Math.PI), M.negro);
-    sonrisa.position.set(s * 0.083, -0.255, 0.655); sonrisa.rotation.set(-0.35, 0, Math.PI);
-    cabeza.add(sonrisa);
-    bola(cabeza, M.rosaSuave, 0.085, [s * 0.35, -0.1, 0.43], [1, 0.62, 0.4]).castShadow = false;
-  }
-  const lengua = bola(cabeza, M.rosa, 0.075, [0, -0.34, 0.62], [1, 0.75, 0.45]);
-  const ojos = [ojo(cabeza, -0.22, 0.07, 0.49, 0.105), ojo(cabeza, 0.22, 0.07, 0.49, 0.105)];
-  // cejas
-  for (const s of [-1, 1]) capsula(cabeza, M.perroOscuro, 0.026, 0.1, [s * 0.23, 0.24, 0.5], [0, 0, Math.PI / 2 + s * 0.22]);
-  // orejas caídas
+  const cabeza = grupo(torso, [0, 1.68, 0.08]);
+  bola(cabeza, M.perro, 0.55, [0, 0.04, -0.02], [1.05, 0.98, 1]);
+  bola(cabeza, M.perro, 0.42, [0, 0.22, 0.05], [1, 0.8, 1]);                       // frente abombada
+  for (const s of [-1, 1]) bola(cabeza, M.perroClaro, 0.24, [s * 0.2, -0.14, 0.36], [1, 0.85, 0.9]); // mofletes
+  bola(cabeza, M.perroClaro, 0.3, [0, -0.08, 0.5], [1.12, 0.66, 1]);               // hocico
+  bola(cabeza, M.negro, 0.14, [0, 0.0, 0.8], [1.3, 0.85, 0.9]);                   // nariz
+  bola(cabeza, M.blanco, 0.035, [-0.05, 0.05, 0.9]).castShadow = false;
+  // boca abierta: hueco oscuro entre el hocico y la mandíbula, con la lengua fuera
+  bola(cabeza, M.bocaInterior, 0.17, [0, -0.25, 0.52], [1.05, 0.5, 0.7]);
+  const mandibula = grupo(cabeza, [0, -0.3, 0.46]);
+  bola(mandibula, M.perroClaro, 0.2, [0, -0.06, 0.02], [1.02, 0.5, 1]);
+  const lengua = bola(mandibula, M.rosa, 0.1, [0, 0.0, 0.17], [0.95, 0.36, 0.85]);
+  lengua.userData.base = lengua.scale.y;
+  // ojos grandes con iris marrón
+  const ojos = [ojo(cabeza, -0.22, 0.17, 0.43, 0.115, { esclera: true, iris: M.irisPerro }), ojo(cabeza, 0.22, 0.17, 0.43, 0.115, { esclera: true, iris: M.irisPerro })];
+  for (const s of [-1, 1]) capsula(cabeza, M.cejas, 0.025, 0.12, [s * 0.22, 0.36, 0.44], [0.2, 0, Math.PI / 2 - s * 0.25]);
+  // orejas largas y caídas
   const orejas = [-1, 1].map(s => {
-    const piv = grupo(cabeza, [s * 0.46, 0.24, -0.02]);
-    piv.rotation.z = s * 0.38;
-    capsula(piv, M.perroOscuro, 0.16, 0.44, [0, -0.3, 0], [0, 0, 0], [1, 1, 0.52]);
-    piv.userData.base = s * 0.38;
+    const piv = grupo(cabeza, [s * 0.47, 0.28, -0.04]);
+    piv.rotation.z = s * 0.22;
+    piv.rotation.x = 0.12;
+    capsula(piv, M.perroMancha, 0.21, 0.55, [s * 0.04, -0.38, 0], [0, 0, 0], [1, 1, 0.42]);
+    piv.userData.base = s * 0.22;
     return piv;
   });
   // lazo (peluquería)
-  const lazo = grupo(cabeza, [0.3, 0.5, 0.06]);
+  const lazo = grupo(cabeza, [0.26, 0.56, 0.08]);
   lazo.rotation.z = -0.35;
   for (const s of [-1, 1]) {
     const c = sombras(new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.24, 24), M.teja));
@@ -243,62 +265,62 @@ function crearPerro() {
 
   // estetoscopio (consulta)
   const esteto = grupo(torso);
-  tubo(esteto, M.goma, [[-0.36, 1.22, -0.02], [-0.41, 1.0, 0.24], [-0.22, 0.8, 0.46], [0, 0.74, 0.53], [0.22, 0.8, 0.46], [0.41, 1.0, 0.24], [0.36, 1.22, -0.02]], 0.026);
+  tubo(esteto, M.goma, [[-0.36, 1.24, -0.02], [-0.41, 1.0, 0.26], [-0.22, 0.8, 0.5], [0, 0.72, 0.58], [0.22, 0.8, 0.5], [0.41, 1.0, 0.26], [0.36, 1.24, -0.02]], 0.026);
   const campana = sombras(new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.06, 40), M.metal));
-  campana.position.set(0, 0.68, 0.58); campana.rotation.x = Math.PI / 2 - 0.25;
+  campana.position.set(0.18, 0.7, 0.6); campana.rotation.x = Math.PI / 2 - 0.25;
   esteto.add(campana);
   esteto.scale.setScalar(0.001);
 
   raiz.traverse(o => { if (o.isMesh) o.userData.quien = 'perro'; });
-  return { raiz, salto, torso, cabeza, cola, orejas, ojos, lengua, lazo, esteto };
+  return { raiz, salto, torso, cabeza, cola, orejas, ojos, lengua, lazo, esteto, mandibula };
 }
 
 /* ======================= GATO ======================= */
+// Según la hoja: gris #5A5A5A, pecho, hocico y patas blancos #E0E0E0, rosa #F3A5B5,
+// ojos grandes amarillo verdoso con pupila redonda y cola larga hacia arriba.
 function crearGato() {
   const raiz = new THREE.Group();
   const salto = grupo(raiz);
   const torso = grupo(salto);
 
-  bola(torso, M.gato, 0.54, [0, 0.62, 0], [0.95, 1.15, 0.9]);
-  bola(torso, M.gatoCrema, 0.36, [0, 0.7, 0.3], [0.85, 1.1, 0.6]);
+  bola(torso, M.gato, 0.52, [0, 0.62, -0.02], [0.95, 1.18, 0.92]);
+  bola(torso, M.gatoBlanco, 0.36, [0, 0.66, 0.28], [0.8, 1.12, 0.6]);
   for (const s of [-1, 1]) {
-    bola(torso, M.gato, 0.3, [s * 0.36, 0.28, -0.05], [0.8, 0.75, 1.1]);
-    capsula(torso, M.gato, 0.105, 0.38, [s * 0.17, 0.32, 0.32]);
-    bola(torso, M.gatoCrema, 0.125, [s * 0.17, 0.08, 0.4], [1, 0.62, 1.25]);
+    bola(torso, M.gato, 0.3, [s * 0.35, 0.28, -0.06], [0.8, 0.76, 1.12]);
+    bola(torso, M.gatoBlanco, 0.13, [s * 0.4, 0.07, 0.26], [1, 0.55, 1.4]);
+    capsula(torso, M.gato, 0.1, 0.4, [s * 0.17, 0.34, 0.32]);
+    bola(torso, M.gatoBlanco, 0.13, [s * 0.17, 0.09, 0.4], [1, 0.65, 1.25]);
   }
-  // rayas del lomo
-  for (let i = 0; i < 3; i++) capsula(torso, M.gatoOscuro, 0.05, 0.42, [0, 0.95 - i * 0.22, -0.43 + i * 0.02], [0, 0, Math.PI / 2], [1, 1, 0.6]);
 
-  const cola = grupo(torso, [0.15, 0.12, -0.4]);
-  tubo(cola, M.gato, [[0, 0, 0], [0.4, -0.02, 0.05], [0.68, 0.18, 0.2], [0.72, 0.52, 0.28], [0.6, 0.78, 0.25]], 0.075);
-  bola(cola, M.gatoOscuro, 0.085, [0.6, 0.78, 0.25]);
+  const cola = grupo(torso, [0.12, 0.14, -0.42]);
+  tubo(cola, M.gato, [[0, 0, 0], [0.35, -0.03, -0.12], [0.58, 0.22, -0.2], [0.55, 0.62, -0.18], [0.66, 0.95, -0.08], [0.88, 1.02, 0.02]], 0.08);
 
-  const cabeza = grupo(torso, [0, 1.36, 0.05]);
-  bola(cabeza, M.gato, 0.5, [0, 0, 0], [1.18, 0.95, 1]);
-  bola(cabeza, M.gatoCrema, 0.22, [0, -0.15, 0.36], [1.35, 0.82, 0.8]);
-  bola(cabeza, M.rosa, 0.055, [0, -0.05, 0.53], [1.35, 0.8, 0.8]);
+  const cabeza = grupo(torso, [0, 1.36, 0.06]);
+  bola(cabeza, M.gato, 0.5, [0, 0, 0], [1.2, 0.98, 1]);
+  bola(cabeza, M.gato, 0.3, [0, 0.2, 0.08], [1.2, 0.7, 1]);
+  for (const s of [-1, 1]) bola(cabeza, M.gatoBlanco, 0.15, [s * 0.1, -0.15, 0.38], [1, 0.8, 0.85]);  // almohadillas del bigote
+  bola(cabeza, M.gatoBlanco, 0.12, [0, -0.25, 0.34], [1, 0.6, 0.8]);                                  // barbilla
+  bola(cabeza, M.gatoBlanco, 0.13, [0, 0.0, 0.42], [0.5, 1.1, 0.5]);                                  // franja blanca
+  bola(cabeza, M.rosa, 0.06, [0, -0.06, 0.53], [1.3, 0.75, 0.8]);
   for (const s of [-1, 1]) {
-    const boca = new THREE.Mesh(new THREE.TorusGeometry(0.05, 0.012, 8, 20, Math.PI), M.negro);
-    boca.position.set(s * 0.05, -0.15, 0.525); boca.rotation.set(-0.3, 0, Math.PI);
+    const boca = new THREE.Mesh(new THREE.TorusGeometry(0.05, 0.011, 8, 20, Math.PI), M.negro);
+    boca.position.set(s * 0.05, -0.17, 0.5); boca.rotation.set(-0.3, 0, Math.PI);
     cabeza.add(boca);
-    bola(cabeza, M.rosaSuave, 0.075, [s * 0.36, -0.12, 0.33], [1, 0.6, 0.4]).castShadow = false;
-    // bigotes
+    bola(cabeza, M.rosaSuave, 0.07, [s * 0.38, -0.12, 0.32], [1, 0.6, 0.4]).castShadow = false;
     for (const k of [-1, 1]) {
-      const b = new THREE.Mesh(new THREE.CylinderGeometry(0.007, 0.007, 0.46, 6), M.blancoMate);
-      b.position.set(s * 0.42, -0.12 + k * 0.035, 0.36); b.rotation.set(0, s * 0.25, Math.PI / 2 + s * k * 0.12);
+      const b = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.5, 6), M.blancoMate);
+      b.position.set(s * 0.4, -0.13 + k * 0.035, 0.36); b.rotation.set(0, s * 0.25, Math.PI / 2 + s * k * 0.12);
       cabeza.add(b);
     }
-    // orejas
-    const o = sombras(new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.38, 32), M.gato));
-    o.position.set(s * 0.34, 0.42, -0.02); o.rotation.z = -s * 0.32; o.scale.z = 0.62;
+    // orejas grandes
+    const o = sombras(new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.42, 32), M.gato));
+    o.position.set(s * 0.36, 0.45, -0.02); o.rotation.z = -s * 0.36; o.scale.z = 0.6;
     cabeza.add(o);
-    const oi = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.24, 32), M.rosa);
-    oi.position.set(s * 0.33, 0.39, 0.06); oi.rotation.z = -s * 0.32; oi.scale.z = 0.4;
+    const oi = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.28, 32), M.rosaOreja);
+    oi.position.set(s * 0.35, 0.42, 0.06); oi.rotation.z = -s * 0.36; oi.scale.z = 0.4;
     cabeza.add(oi);
   }
-  // rayas de la frente
-  for (const x of [-0.12, 0, 0.12]) capsula(cabeza, M.gatoOscuro, 0.028, 0.11, [x, 0.36, 0.36], [0.5, 0, x * -1.6]);
-  const ojos = [ojo(cabeza, -0.22, 0.06, 0.4, 0.12, M.ambar), ojo(cabeza, 0.22, 0.06, 0.4, 0.12, M.ambar)];
+  const ojos = [ojo(cabeza, -0.23, 0.07, 0.4, 0.14, { iris: M.irisGato, pupila: 0.58 }), ojo(cabeza, 0.23, 0.07, 0.4, 0.14, { iris: M.irisGato, pupila: 0.58 })];
 
   raiz.traverse(o => { if (o.isMesh) o.userData.quien = 'gato'; });
   return { raiz, salto, torso, cabeza, cola, ojos };
@@ -552,7 +574,8 @@ function animar() {
     const s = idx ? 1 : -1;
     o.rotation.z = o.userData.base + Math.sin(T * 3 + idx) * 0.05 - perro.cabeza.rotation.y * 0.12 + saltos.perro.v * 0.03 * s;
   });
-  perro.lengua.scale.y = 0.075 * 0.75 * (1 + Math.sin(T * 9) * 0.12 * feliz);
+  perro.lengua.scale.y = perro.lengua.userData.base * (1 + Math.sin(T * 9) * 0.12 * feliz);
+  perro.mandibula.rotation.x = 0.04 + Math.max(0, Math.sin(T * 9)) * 0.06 * feliz;
   perro.esteto.scale.setScalar(Math.max(0.001, suave(w1)));
   perro.lazo.scale.setScalar(Math.max(0.001, suave(clamp((tSuave - 2.5) * 2)) ));
 
