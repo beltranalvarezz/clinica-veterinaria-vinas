@@ -118,7 +118,7 @@ const M = {
 };
 
 /* ---------------- piezas ---------------- */
-const ESF = new THREE.SphereGeometry(1, 48, 32);
+const ESF = movil.matches ? new THREE.SphereGeometry(1, 32, 20) : new THREE.SphereGeometry(1, 48, 32);
 const cacheCap = new Map();
 const capsulaGeo = (r, l) => {
   const k = r + '|' + l;
@@ -469,7 +469,7 @@ function redimensionar() {
   camera.aspect = ancho / alto;
   // encuadre: en escritorio los personajes a la derecha, en móvil arriba
   if (ancho / alto > 1.05) camera.setViewOffset(ancho, alto, -ancho * 0.23, 0, ancho, alto);
-  else camera.setViewOffset(ancho, alto, 0, alto * 0.17, ancho, alto);
+  else camera.setViewOffset(ancho, alto, 0, alto * (alto < 740 ? 0.24 : 0.17), ancho, alto);
   camera.updateProjectionMatrix();
   medir(); leerScroll();
 }
@@ -652,7 +652,8 @@ new ResizeObserver(redimensionar).observe(lienzo);
 addEventListener('scroll', leerScroll, { passive: true });
 addEventListener('load', () => { medir(); leerScroll(); });
 document.addEventListener('visibilitychange', () => { visible = !document.hidden; });
-new IntersectionObserver(es => { enPantalla = es[0].isIntersecting; }).observe(escenaEl);
+// en móvil el inicio tapa la escena: solo se dibuja cuando asoman los capítulos
+new IntersectionObserver(es => { enPantalla = es[0].isIntersecting; }).observe(movil.matches ? document.getElementById('un-dia') : escenaEl);
 redimensionar();
 tSuave = tScroll;
 animar();

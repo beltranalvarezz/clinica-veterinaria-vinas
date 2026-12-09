@@ -190,10 +190,26 @@ const CONFIG = {
   addEventListener('scroll', () => { if (!pendiente) { pendiente = true; requestAnimationFrame(alScroll); } }, { passive: true });
   alScroll();
 
-  /* ---------- escena 3D (solo si el navegador tiene WebGL y no se pide movimiento reducido) ---------- */
+  /* ---------- escena 3D (solo si el navegador tiene WebGL y no se pide movimiento reducido) ----------
+   * No se descarga al abrir la página, para que el texto y los botones salgan al instante:
+   * - en escritorio, en cuanto el visitante mueve el ratón, toca o hace scroll, o a los 2,5 s;
+   * - en móvil (donde el inicio no la muestra), solo cuando se acerca a "Un día en Viñas". */
   if (document.documentElement.classList.contains('quiere-3d')) {
-    import('./assets/escena3d.js').catch(() => {
-      document.documentElement.classList.remove('quiere-3d');
-    });
+    let cargada = false;
+    const cargar3d = () => {
+      if (cargada) return; cargada = true;
+      import('./assets/escena3d.js').catch(() => document.documentElement.classList.remove('quiere-3d'));
+    };
+    if (matchMedia('(max-width: 880px)').matches) {
+      const capitulos = $('#un-dia');
+      if (capitulos && 'IntersectionObserver' in window) {
+        const io3d = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io3d.disconnect(); cargar3d(); } }, { rootMargin: '25% 0px' });
+        io3d.observe(capitulos);
+      } else cargar3d();
+    } else {
+      const unaVez = { once: true, passive: true };
+      ['pointermove', 'pointerdown', 'scroll', 'keydown', 'wheel'].forEach(ev => addEventListener(ev, cargar3d, unaVez));
+      addEventListener('load', () => setTimeout(cargar3d, 2500));
+    }
   }
 })();

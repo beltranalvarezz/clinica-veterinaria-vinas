@@ -59,6 +59,7 @@ em.acento{font-style:italic;color:var(--teja)}
 .nav{display:flex;align-items:center;gap:1.6rem}
 .nav a{text-decoration:none;color:var(--tinta);font-weight:600;font-size:.97rem}
 .nav a:not(.btn):hover{color:var(--teja)}
+.nav a.btn--primary{color:#fff}
 .menu-btn{display:none;background:none;border:0;width:48px;height:48px;cursor:pointer;color:var(--verde)}
 .menu-btn svg{width:28px;height:28px;margin:auto}
 @media (max-width:960px){
@@ -312,3 +313,11 @@ section{position:relative}
 .cinta{overflow:hidden;background:var(--crema);padding:1.6rem 0;border-block:1px solid var(--borde)}
 .cinta__pista{display:inline-block;white-space:nowrap;font-family:var(--serif);font-style:italic;font-weight:700;font-size:clamp(2rem,5vw,3.6rem);color:var(--verde);will-change:transform}
 .cinta__pista i{font-style:normal;color:var(--teja);margin:0 .5em;font-size:.6em;vertical-align:middle}
+/* móviles bajos: tarjeta compacta para que se vea la escena */
+@media (max-width:880px) and (max-height:740px){
+  .quiere-3d .capitulo{padding-bottom:4.8rem}
+  .quiere-3d .cap-card{padding:1rem 1.1rem}
+  .quiere-3d .cap-card h2{font-size:1.35rem;margin:.3rem 0 .45rem}
+  .quiere-3d .cap-card p{font-size:.9rem;line-height:1.45;margin-bottom:.8rem}
+  .quiere-3d .cap-card .btn--sm{min-height:44px;padding:.5rem 1rem}
+}

@@ -30,3 +30,11 @@ una llamada a la acción: **Pide cita**.
 - Para cambiar encuadres o tiempos: tabla `K` en `src/escena3d.js`. Para recompilar: `npx esbuild src/escena3d.js --bundle --format=esm --minify --outfile=assets/escena3d.js` (con `three` instalado).
 - Si el navegador no tiene WebGL o el visitante pide "reducir movimiento", no se carga el 3D: se ve la ilustración plana y los capítulos como tarjetas normales.
 - Además: barra de progreso de lectura arriba y una cinta de texto que se desplaza con el scroll.
+
+## Revisión de la checklist (9 dic 2026)
+
+- Lighthouse en local: móvil 96 rendimiento · 100 accesibilidad · 100 buenas prácticas · 100 SEO; escritorio 100 en todo.
+- El 3D no se descarga al abrir: en escritorio al primer movimiento/scroll o a los 2,5 s; en móvil solo al acercarse a "Un día en Viñas". En móvil no se dibuja mientras el inicio lo tapa.
+- Probado sin desbordes a 320, 375, 768 y 1440 px de ancho. En móviles bajos (≤ 740 px de alto) las tarjetas de los capítulos se compactan.
+- Enlaces internos y anclas comprobados: ninguno roto.
+- Única pieza de la checklist sin activar: la analítica, porque falta el ID de GA4 (`CONFIG.ga4` en `main.js`). Ya está preparada para cargarse solo con consentimiento.
