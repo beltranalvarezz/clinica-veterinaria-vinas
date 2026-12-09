@@ -170,4 +170,30 @@ const CONFIG = {
 
   const btnMapa = $('#cargar-mapa');
   if (btnMapa) btnMapa.addEventListener('click', () => { guardar({ ...(leer() || {}), externos: true }); cargarMapa(); });
+  /* ---------- barra de progreso y cinta que se mueven con el scroll ---------- */
+  const barra = $('.progreso span'), cinta = $('.cinta__pista');
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let pendiente = false;
+  const alScroll = () => {
+    pendiente = false;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    if (barra) barra.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+    if (cinta && !quieto) {
+      const r = cinta.parentElement.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < innerHeight) {
+        const mitad = cinta.scrollWidth / 2;
+        const x = ((innerHeight - r.top) * 0.45) % mitad;
+        cinta.style.transform = `translateX(${-x}px)`;
+      }
+    }
+  };
+  addEventListener('scroll', () => { if (!pendiente) { pendiente = true; requestAnimationFrame(alScroll); } }, { passive: true });
+  alScroll();
+
+  /* ---------- escena 3D (solo si el navegador tiene WebGL y no se pide movimiento reducido) ---------- */
+  if (document.documentElement.classList.contains('quiere-3d')) {
+    import('./assets/escena3d.js').catch(() => {
+      document.documentElement.classList.remove('quiere-3d');
+    });
+  }
 })();

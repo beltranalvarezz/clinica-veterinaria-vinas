@@ -255,3 +255,60 @@ section{position:relative}
 .e404{min-height:70vh;display:grid;place-items:center;text-align:center;padding:4rem 0}
 .e404 .big{font-family:var(--serif);font-size:clamp(6rem,18vw,11rem);color:var(--verde);line-height:1}
 .e404 p{color:var(--gris);font-size:1.15rem;margin:1rem auto 2rem;max-width:30rem}
+
+/* ============ escena 3D con scroll ============ */
+.progreso{position:fixed;inset:0 0 auto 0;height:4px;z-index:60;pointer-events:none}
+.progreso span{display:block;height:100%;background:linear-gradient(90deg,var(--teja),#E9A23B);transform-origin:0 50%;transform:scaleX(0)}
+.escena{position:relative}
+.escena__fondo{display:none}
+.quiere-3d .escena__fondo{display:block;position:sticky;top:0;height:100vh;height:100svh;margin-bottom:-100vh;margin-bottom:-100svh;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse 60% 55% at 70% 58%,#fff 0,rgba(255,255,255,0) 70%),radial-gradient(circle at 15% 85%,var(--teja-claro) 0,rgba(246,222,211,0) 35%)}
+.escena__fondo canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity 1.2s ease}
+.con-3d .escena__fondo canvas{opacity:1}
+.escena__dots{position:absolute;right:1.4rem;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:.7rem}
+.escena__dots span{width:9px;height:9px;border-radius:50%;background:rgba(31,77,63,.22);transition:transform .3s,background .3s}
+.escena__dots span.on{background:var(--teja);transform:scale(1.5)}
+.escena.sobre-mascota{cursor:pointer}
+.escena.en-inicio .cap-pista{opacity:0}
+.escena .hero{z-index:1}
+.hero__scroll{display:none}
+/* con 3D en escritorio: la ilustración plana se sustituye por la escena */
+@media (min-width:881px){
+  .quiere-3d .hero{min-height:calc(100vh - 76px);display:flex;align-items:center}
+  .quiere-3d .hero__grid{width:min(var(--max),100% - 2.5rem)}
+  .quiere-3d .hero__blob,.quiere-3d .hero__pets{display:none}
+  .quiere-3d .hero__art{pointer-events:none}
+  .quiere-3d .float-card--rating{left:auto;right:-4%;bottom:4%}
+  .quiere-3d .float-card--wa{right:auto;left:-6%;top:2%}
+  .quiere-3d .hero__scroll{display:inline-flex;position:absolute;left:50%;bottom:1.6rem;transform:translateX(-50%)}
+}
+.hero__scroll{align-items:center;gap:.7rem;font-weight:600;font-size:.92rem;color:var(--gris);text-decoration:none;white-space:nowrap}
+.raton{width:22px;height:34px;border:2px solid currentColor;border-radius:12px;position:relative;flex:none}
+.raton::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:var(--teja);animation:rueda 1.8s ease-in-out infinite}
+@keyframes rueda{60%{transform:translateY(9px);opacity:0}100%{opacity:0}}
+/* capítulos */
+.capitulos{position:relative;z-index:1;padding:4rem 0}
+.capitulo{padding:1rem 0}
+.cap-card{background:#fff;border:1px solid var(--borde);border-radius:var(--radio);box-shadow:var(--sombra);padding:2rem;max-width:30rem}
+.cap-card h2{margin:.5rem 0 .8rem}
+.cap-card p{color:var(--gris);margin-bottom:1.3rem}
+.cap-num{font-weight:700;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--teja)}
+.cap-ctas{display:flex;flex-wrap:wrap;gap:.6rem}
+.cap-pista{display:none}
+.quiere-3d .capitulos{padding:0}
+.quiere-3d .capitulo{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:0}
+.quiere-3d .capitulo .wrap{width:min(var(--max),100% - 2.5rem)}
+.quiere-3d .cap-card{background:rgba(255,255,255,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.quiere-3d .cap-pista{display:block;position:absolute;left:62%;bottom:1.4rem;transform:translateX(-50%);transition:opacity .5s;white-space:nowrap;font-size:.88rem;font-weight:600;color:var(--verde);background:rgba(255,255,255,.8);padding:.45rem .9rem;border-radius:999px;border:1px solid var(--borde)}
+@media (max-width:880px){
+  .quiere-3d .hero{background:var(--crema)}
+  .quiere-3d .capitulo{align-items:flex-end;padding-bottom:5.5rem}
+  .quiere-3d .cap-card{padding:1.4rem;max-width:none}
+  .cap-card h2{font-size:1.7rem}
+  .escena__dots{right:.7rem}
+  .quiere-3d .cap-pista{display:none}
+}
+/* cinta que se mueve con el scroll */
+.cinta{overflow:hidden;background:var(--crema);padding:1.6rem 0;border-block:1px solid var(--borde)}
+.cinta__pista{display:inline-block;white-space:nowrap;font-family:var(--serif);font-style:italic;font-weight:700;font-size:clamp(2rem,5vw,3.6rem);color:var(--verde);will-change:transform}
+.cinta__pista i{font-style:normal;color:var(--teja);margin:0 .5em;font-size:.6em;vertical-align:middle}

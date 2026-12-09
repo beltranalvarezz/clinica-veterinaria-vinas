@@ -22,3 +22,11 @@ meta title/description · imagen social 1200×630 · favicon + apple-touch-icon 
 imágenes ligeras y fuentes locales · velocidad (sin librerías) · contraste AA · móvil con barra de acciones · 404 propia ·
 enlaces revisados · validación del formulario · antispam (campo trampa + tiempo mínimo) · analítica solo con consentimiento ·
 una llamada a la acción: **Pide cita**.
+
+## Escena 3D con scroll ("Un día en Viñas")
+
+- El perro y el gato están modelados en código con three.js (sin modelos descargados ni imágenes generadas). Fuente: `src/escena3d.js`; compilado y minificado en `assets/escena3d.js` (≈150 KB con gzip, se carga después del resto de la página).
+- Al hacer scroll la cámara recorre 5 capítulos marcados con `data-cap="0..4"`: inicio, consulta (estetoscopio y corazón que late), vacunas (escudo y destellos), peluquería (pompas, lazo y patito) y vuelta a casa (vuelve el gato y salen corazones). Al tocar a un personaje salta y suelta corazones.
+- Para cambiar encuadres o tiempos: tabla `K` en `src/escena3d.js`. Para recompilar: `npx esbuild src/escena3d.js --bundle --format=esm --minify --outfile=assets/escena3d.js` (con `three` instalado).
+- Si el navegador no tiene WebGL o el visitante pide "reducir movimiento", no se carga el 3D: se ve la ilustración plana y los capítulos como tarjetas normales.
+- Además: barra de progreso de lectura arriba y una cinta de texto que se desplaza con el scroll.

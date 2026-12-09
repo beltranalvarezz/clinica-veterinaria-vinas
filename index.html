@@ -52,10 +52,12 @@
     "hasMap": "https://www.google.com/maps/search/?api=1&query=Cl%C3%ADnica%20Veterinaria%20Vi%C3%B1as%20Terrassa"
   }
   </script>
-  <script>document.documentElement.classList.replace('no-js','js')</script>
+  <script>(function(d){d.classList.replace('no-js','js');try{var c=document.createElement('canvas');if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&(c.getContext('webgl2')||c.getContext('webgl')))d.classList.add('quiere-3d')}catch(e){}})(document.documentElement)</script>
+  <link rel="modulepreload" href="assets/escena3d.js">
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="progreso" aria-hidden="true"><span></span></div>
 
 <!-- Iconos -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -96,8 +98,16 @@
 
 <main id="contenido">
 
+  <!-- ============ ESCENA 3D CON SCROLL (inicio + "Un día en Viñas") ============ -->
+  <div class="escena" id="escena">
+  <div class="escena__fondo" aria-hidden="true">
+    <canvas id="lienzo3d"></canvas>
+    <p class="cap-pista">Toca al perro o al gato: les encantan los mimos</p>
+    <div class="escena__dots"><span class="on"></span><span></span><span></span><span></span><span></span></div>
+  </div>
+
   <!-- ============ INICIO ============ -->
-  <section class="hero" id="inicio">
+  <section class="hero" id="inicio" data-cap="0">
     <div class="wrap hero__grid">
       <div>
         <p class="estado" id="estado" aria-live="polite"><span class="estado__dot"></span><span class="estado__txt">Horario: lun, mié, jue y vie</span></p>
@@ -157,7 +167,56 @@
         <div class="float-card float-card--wa" aria-hidden="true"><span class="ico"><svg><use href="#i-cal"/></svg></span><span>Pide cita online, <strong>también cuando estamos cerradas</strong></span></div>
       </div>
     </div>
+    <a class="hero__scroll" href="#un-dia"><span class="raton" aria-hidden="true"></span>Desliza y acompáñanos un día en Viñas</a>
   </section>
+
+  <!-- ============ UN DÍA EN VIÑAS (capítulos que mueven la escena 3D) ============ -->
+  <section class="capitulos" id="un-dia" aria-label="Un día en Viñas">
+    <div class="capitulo" data-cap="1">
+      <div class="wrap">
+        <article class="cap-card reveal">
+          <span class="cap-num">01 · Consulta</span>
+          <h2>Primero, escuchamos.</h2>
+          <p>Exploramos a tu mascota con calma y te explicamos lo que vemos con palabras normales. Y si no necesita nada, te lo decimos.</p>
+          <a class="btn btn--primary btn--sm js-cita" data-motivo="Consulta / revisión" href="#cita">Pedir consulta</a>
+        </article>
+      </div>
+    </div>
+    <div class="capitulo" data-cap="2">
+      <div class="wrap">
+        <article class="cap-card reveal">
+          <span class="cap-num">02 · Vacunas y microchip</span>
+          <h2>Protegido todo el año.</h2>
+          <p>Te decimos qué vacunas y desparasitaciones le tocan según su edad y su vida, sin extras que no hacen falta. Y le ponemos y registramos el microchip.</p>
+          <a class="btn btn--primary btn--sm js-cita" data-motivo="Vacunas o microchip" href="#cita">Pedir cita de vacunas</a>
+        </article>
+      </div>
+    </div>
+    <div class="capitulo" data-cap="3">
+      <div class="wrap">
+        <article class="cap-card reveal">
+          <span class="cap-num">03 · Peluquería canina</span>
+          <h2>Guapo y sin estrés.</h2>
+          <p>Baño, corte y uñas con Alba, a su ritmo. Sale limpio, cómodo y contento, y tú lo recoges a dos calles de casa.</p>
+          <a class="btn btn--primary btn--sm js-cita" data-motivo="Peluquería canina" href="#cita">Reservar peluquería</a>
+        </article>
+      </div>
+    </div>
+    <div class="capitulo" data-cap="4">
+      <div class="wrap">
+        <article class="cap-card reveal">
+          <span class="cap-num">04 · De vuelta a casa</span>
+          <h2>Y siempre que nos necesites, aquí.</h2>
+          <p>En Carrer de Pitàgores, en tu barrio de Terrassa. Pide cita online cuando quieras, también cuando estamos cerradas.</p>
+          <div class="cap-ctas">
+            <a class="btn btn--primary btn--sm js-cita" href="#cita">Pide cita</a>
+            <a class="btn btn--ghost btn--sm" href="tel:+34937804266">Llamar</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+  </div>
 
   <!-- ============ SERVICIOS ============ -->
   <!-- EDITAR: confirmar con la clínica la lista de servicios y poner "Desde X €" en cada .servicio__precio -->
@@ -204,6 +263,8 @@
   </section>
 
   <!-- ============ POR QUÉ ============ -->
+  <div class="cinta" aria-hidden="true"><div class="cinta__pista">Honestas <i>✦</i> Cercanas <i>✦</i> Precio justo <i>✦</i> Perros y gatos <i>✦</i> Terrassa <i>✦</i> Honestas <i>✦</i> Cercanas <i>✦</i> Precio justo <i>✦</i> Perros y gatos <i>✦</i> Terrassa <i>✦</i></div></div>
+
   <section class="sec sec--verde" id="porque">
     <div class="wrap">
       <div class="sec__head reveal">
