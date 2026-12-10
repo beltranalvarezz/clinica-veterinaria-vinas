@@ -38,3 +38,11 @@ una llamada a la acción: **Pide cita**.
 - Probado sin desbordes a 320, 375, 768 y 1440 px de ancho. En móviles bajos (≤ 740 px de alto) las tarjetas de los capítulos se compactan.
 - Enlaces internos y anclas comprobados: ninguno roto.
 - Única pieza de la checklist sin activar: la analítica, porque falta el ID de GA4 (`CONFIG.ga4` en `main.js`). Ya está preparada para cargarse solo con consentimiento.
+
+## Datos de Pets & Vets (10 dic 2026)
+
+Añadido desde la ficha de la clínica en petsnvets.es/perfil/centre-veterinari-vinas: nombre "Centre Veterinari Viñas", servicios de análisis y diagnóstico, ginecología, traumatología y ortopedia, fluidoterapia y final de vida, acceso por la B-40 y la lista de aseguradoras (SantéVet, Petplan, Barkibu, Aon, Atlantis, Seguro Mascotas BBVA, Caja de Ingenieros, Cofidis, Fiatc, Kalibo, Miwuki, Mussap, RACC, Segurvet).
+
+Para confirmar con la clínica:
+- **Horario:** Pets & Vets dice lunes a viernes 10:00–13:30 y 16:30–20:00 y sábado 10:00–13:30. Google Maps (comprobado el 10 dic 2026) dice cerrado martes, sábado y domingo. La web usa el de Google hasta que la clínica lo confirme (tabla `#horario` en `index.html` y `HORARIO` en `main.js`).
+- **Aseguradoras:** que siguen trabajando con todas.

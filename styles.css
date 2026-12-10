@@ -321,3 +321,11 @@ section{position:relative}
   .quiere-3d .cap-card p{font-size:.9rem;line-height:1.45;margin-bottom:.8rem}
   .quiere-3d .cap-card .btn--sm{min-height:44px;padding:.5rem 1rem}
 }
+/* aseguradoras */
+.seguros{margin-top:2rem;background:#fff;border:1px solid var(--borde);border-radius:var(--radio);padding:1.6rem;display:grid;grid-template-columns:minmax(260px,.8fr) 1.2fr;gap:1.5rem;align-items:center}
+.seguros__txt{display:flex;gap:1rem;align-items:flex-start}
+.seguros__txt .servicio__ico{margin:0;flex:none}
+.seguros__txt p{color:var(--gris);font-size:.98rem;margin-top:.3rem}
+.seguros__lista{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem}
+.seguros__lista li{background:var(--crema);border:1px solid var(--borde);border-radius:999px;padding:.35rem .85rem;font-weight:600;font-size:.9rem;color:var(--verde)}
+@media (max-width:760px){.seguros{grid-template-columns:1fr;padding:1.3rem}}
