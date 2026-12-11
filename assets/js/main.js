@@ -198,7 +198,7 @@ const CONFIG = {
     let cargada = false;
     const cargar3d = () => {
       if (cargada) return; cargada = true;
-      import('./assets/escena3d.js').catch(() => document.documentElement.classList.remove('quiere-3d'));
+      import('./escena3d.js').catch(() => document.documentElement.classList.remove('quiere-3d'));
     };
     if (matchMedia('(max-width: 880px)').matches) {
       const capitulos = $('#un-dia');
