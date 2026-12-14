@@ -3,13 +3,18 @@
  * EDITAR AQUÍ los datos que faltan. Mientras estén vacíos, la web
  * funciona igual y el formulario pide al visitante que llame.
  */
-const CONFIG = {
+const CONFIG = Object.assign({
   whatsapp: '',        // número de WhatsApp de la clínica con prefijo, solo cifras. Ej: '34612345678'
   email: '',           // correo donde llegan las peticiones de cita (si no hay WhatsApp)
   bookingUrl: '',      // enlace de la herramienta de reservas, si la contratan (abre en vez del formulario)
   ga4: '',             // ID de Google Analytics 4 (G-XXXXXXX). Solo se carga si el visitante acepta
   telefono: '937 80 42 66',
-};
+  nombre: 'Clínica Veterinaria Viñas',
+  mapa: 'Clínica Veterinaria Viñas, Carrer de Pitàgores 82, Terrassa',
+  // horario por día (0 = domingo): tramos en minutos desde las 00:00
+  horario: { 1: [[600, 810], [990, 1200]], 3: [[600, 810], [990, 1200]], 4: [[600, 810], [990, 1200]], 5: [[600, 810], [990, 1200]] },
+  clave: 'vinas-consent-v1',
+}, window.CLINICA || {}); // una página puede cambiar cualquier dato definiendo window.CLINICA antes de cargar este archivo
 
 (() => {
   'use strict';
@@ -33,7 +38,7 @@ const CONFIG = {
   }
 
   /* ---------- abierto / cerrado ahora (hora de Madrid) ---------- */
-  const HORARIO = { 1: [[600, 810], [990, 1200]], 3: [[600, 810], [990, 1200]], 4: [[600, 810], [990, 1200]], 5: [[600, 810], [990, 1200]] };
+  const HORARIO = CONFIG.horario;
   const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
   const hhmm = m => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
   const ahoraMadrid = () => {
@@ -89,6 +94,32 @@ const CONFIG = {
     ioNota.observe(notaEl);
   }
 
+  /* ---------- pestañas (servicios): [data-tabs] con botones [role=tab] ---------- */
+  $$('[data-tabs]').forEach(box => {
+    const tabs = $$('[role="tab"]', box);
+    const activar = (t, foco) => {
+      tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; const p = document.getElementById(x.getAttribute('aria-controls')); if (p) p.hidden = !on; });
+      if (foco) t.focus();
+      const l = t.parentElement; // en móvil la lista se desliza: deja visible la pestaña activa
+      if (l.scrollWidth > l.clientWidth) l.scrollTo({ left: l.scrollLeft + t.getBoundingClientRect().left - l.getBoundingClientRect().left - 20, behavior: 'smooth' });
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => activar(t));
+      t.addEventListener('keydown', e => {
+        const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+        if (d) { e.preventDefault(); activar(tabs[(i + d + tabs.length) % tabs.length], true); }
+      });
+    });
+    if (tabs[0]) activar(tabs.find(t => t.getAttribute('aria-selected') === 'true') || tabs[0]);
+  });
+
+  /* ---------- fotos: si una no carga, queda un fondo de color en vez del icono roto ---------- */
+  $$('.foto img').forEach(img => {
+    const quitar = () => { img.closest('.foto').classList.add('foto--vacia'); img.remove(); };
+    if (img.complete && img.naturalWidth === 0 && img.currentSrc) quitar();
+    else img.addEventListener('error', quitar, { once: true });
+  });
+
   /* ---------- botones "Pide cita" ---------- */
   $$('.js-cita').forEach(a => a.addEventListener('click', e => {
     if (CONFIG.bookingUrl) { e.preventDefault(); window.open(CONFIG.bookingUrl, '_blank', 'noopener'); return; }
@@ -133,7 +164,7 @@ const CONFIG = {
       if (invalidos.length) { invalidos[0].focus(); msg.classList.add('ko'); msg.textContent = 'Revisa los campos marcados.'; return; }
 
       const d = Object.fromEntries(new FormData(form));
-      const texto = `Hola, quiero pedir cita en la Clínica Veterinaria Viñas.\n\n` +
+      const texto = `Hola, quiero pedir cita en ${CONFIG.nombre}.\n\n` +
         `Nombre: ${d.nombre}\nTeléfono: ${d.telefono}\nMascota: ${d.mascota} (${d.especie})\n` +
         `Motivo: ${d.motivo}\nPreferencia: ${d.franja}` + (d.mensaje ? `\n\n${d.mensaje}` : '');
 
@@ -145,20 +176,20 @@ const CONFIG = {
         msg.classList.add('ok'); msg.textContent = 'Abriendo tu correo con la petición preparada.';
       } else {
         msg.classList.add('ko');
-        msg.innerHTML = `La cita online se activará muy pronto. Mientras tanto, llámanos al <a href="tel:+34937804266">${CONFIG.telefono}</a> y te atendemos.`;
+        msg.innerHTML = `La cita online se activará muy pronto. Mientras tanto, llámanos al <a href="tel:+34${CONFIG.telefono.replace(/\D/g, '')}">${CONFIG.telefono}</a> y te atendemos.`;
       }
     });
   }
 
   /* ---------- cookies (consentimiento) ---------- */
-  const KEY = 'vinas-consent-v1';
+  const KEY = CONFIG.clave;
   const banner = $('#cookies'), prefs = $('#cookies-prefs');
   const leer = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } };
   const guardar = c => { try { localStorage.setItem(KEY, JSON.stringify({ ...c, fecha: new Date().toISOString() })); } catch {} aplicar(c); if (banner) banner.hidden = true; };
 
   const cargarMapa = () => {
     const box = $('#mapa'); if (!box || $('iframe', box)) return;
-    box.innerHTML = '<iframe title="Mapa: Clínica Veterinaria Viñas, Carrer de Pitàgores 82, Terrassa" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Cl%C3%ADnica%20Veterinaria%20Vi%C3%B1as%2C%20Carrer%20de%20Pit%C3%A0gores%2082%2C%20Terrassa&output=embed"></iframe>';
+    box.innerHTML = `<iframe title="Mapa: ${CONFIG.mapa}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${encodeURIComponent(CONFIG.mapa)}&output=embed"></iframe>`;
   };
   const cargarAnalitica = () => {
     if (!CONFIG.ga4 || window.gtag) return;

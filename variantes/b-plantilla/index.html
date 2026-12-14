@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Variante B · Plantilla de web para clínicas veterinarias</title>
+  <meta name="description" content="Plantilla de web para una clínica veterinaria de barrio: cita online, servicios, tienda, opiniones y contacto.">
+  <!-- Plantilla de demostración: no se indexa. Todos los datos de la clínica son de ejemplo. -->
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://beltranalvarezz.github.io/clinica-veterinaria-vinas/variantes/b-plantilla/">
+  <meta name="theme-color" content="#0E2A2B">
+  <link rel="icon" href="../../assets/iconos/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../assets/iconos/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="preload" href="../../assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="../base.css">
+  <link rel="stylesheet" href="b.css">
+  <script>
+    document.documentElement.classList.replace('no-js','js');
+    // EDITAR: datos de la clínica. Todo lo de esta plantilla es de ejemplo.
+    window.CLINICA = {
+      nombre: 'tu clínica veterinaria',
+      telefono: '93 000 00 00',
+      mapa: 'Terrassa',
+      horario: { 1: [[570, 840], [990, 1230]], 2: [[570, 840], [990, 1230]], 3: [[570, 840], [990, 1230]], 4: [[570, 840], [990, 1230]], 5: [[570, 840], [990, 1230]], 6: [[600, 810]] },
+      clave: 'plantilla-consent-v1',
+    };
+  </script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<!-- FOTOS: de Unsplash (licencia libre), enlazadas para la demo. En una web real, fotos de la clínica o guardadas en esta carpeta. -->
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-paw" viewBox="0 0 24 24"><g fill="currentColor"><ellipse cx="6" cy="9.5" rx="2.1" ry="2.7"/><ellipse cx="10" cy="5.6" rx="2.1" ry="2.8"/><ellipse cx="14.4" cy="5.6" rx="2.1" ry="2.8"/><ellipse cx="18.3" cy="9.5" rx="2.1" ry="2.7"/><path d="M12.2 11.2c-3 0-6.2 4.2-6.2 6.6 0 1.9 1.5 2.7 3.1 2.7 1.3 0 2-.6 3.1-.6s1.8.6 3.1.6c1.6 0 3.1-.8 3.1-2.7 0-2.4-3.2-6.6-6.2-6.6z"/></g></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4.5" width="18" height="16.5" rx="3"/><path d="M3 10h18M8 2.5v4M16 2.5v4M8 14h2M14 14h2M8 17.5h2"/></g></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2l-5.9 3.2 1.3-6.5L2.5 9.3l6.6-.8z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></g></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-flecha" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M8 7h9v9"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a9.9 9.9 0 0 0-8.5 15L2 22l5.1-1.4A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></symbol>
+    <symbol id="i-probeta" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6.5L4.8 18.2A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-2.8L14 9.5V3"/><path d="M7.5 15h9"/></g></symbol>
+    <symbol id="i-cruz" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7.5-4.6-9.2-9.5C1.6 7.8 4 4 7.6 4c2 0 3.4 1.1 4.4 2.5C13 5.1 14.4 4 16.4 4 20 4 22.4 7.8 21.2 11.5 19.5 16.4 12 21 12 21z"/><path d="M12 9v6M9 12h6"/></g></symbol>
+    <symbol id="i-campana" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></g></symbol>
+    <symbol id="i-euro" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6.5A7 7 0 1 0 18 17.5"/><path d="M4 10h9M4 14h9"/></g></symbol>
+  </defs>
+</svg>
+
+<header class="header" id="header">
+  <div class="wrap header__in">
+    <a class="logo" href="#inicio">
+      <span class="logo__mark"><svg aria-hidden="true"><use href="#i-paw"/></svg></span>
+      <span><b>tu clínica</b><small>Veterinaria · Terrassa</small></span>
+    </a>
+    <button class="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="#servicios">Servicios</a>
+      <a href="#visita">Primera visita</a>
+      <a href="#tienda">Tienda</a>
+      <a href="#opiniones">Opiniones</a>
+      <a class="btn btn--dark btn--sm js-cita" href="#cita">Pide cita</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+  <!-- ============ INICIO ============ -->
+  <section class="hero" id="inicio">
+    <div class="hero__caja">
+      <figure class="hero__pic hero__pic--1 foto"><img src="https://images.unsplash.com/photo-1641895560055-423034f149ac?w=700&q=80&auto=format&fit=crop" width="700" height="875" alt="Un perro contento sobre fondo amarillo" fetchpriority="high"></figure>
+      <figure class="hero__pic hero__pic--2 foto"><img src="https://images.unsplash.com/photo-1596854307809-6e754c522f95?w=700&q=80&auto=format&fit=crop" width="700" height="700" alt="Un gato atigrado naranja sobre fondo rosa"></figure>
+      <figure class="hero__pic hero__pic--3 foto"><img src="https://images.unsplash.com/photo-1662973544396-2885509b1d90?w=700&q=80&auto=format&fit=crop" width="700" height="525" alt="Un perro cogiendo un premio de la mano sobre fondo azul"></figure>
+
+      <div class="hero__ui hero__ui--estado" aria-hidden="true"><span class="punto-vivo"></span>Abierto · hasta las 20:30</div>
+      <div class="hero__ui hero__ui--wa" aria-hidden="true"><span class="hero__ico"><svg><use href="#i-campana"/></svg></span><span><b>Le toca la vacuna a Lola</b><small>Recordatorio por WhatsApp</small></span></div>
+
+      <div class="hero__txt">
+        <p class="estado" id="estado" aria-live="polite"><span class="estado__dot"></span><span class="estado__txt">Lunes a sábado</span></p>
+        <h1>Cuidamos de quien <span class="hueco">más quieres</span><span class="punto">.</span></h1>
+        <p class="hero__lead">Veterinaria de barrio para perros y gatos. Pide cita en un minuto, también cuando estamos cerradas.</p>
+        <div class="hero__ctas">
+          <a class="btn btn--primary js-cita" href="#cita"><svg aria-hidden="true"><use href="#i-cal"/></svg>Pide cita</a>
+          <a class="btn btn--claro" href="#servicios">Ver servicios</a>
+        </div>
+      </div>
+    </div>
+    <ul class="ventajas wrap" aria-label="Ventajas">
+      <li><span class="v-ico"><svg aria-hidden="true"><use href="#i-cal"/></svg></span><p><b>Cita online</b> a cualquier hora</p></li>
+      <li><span class="v-ico"><svg aria-hidden="true"><use href="#i-campana"/></svg></span><p><b>Te avisamos</b> de vacunas y revisiones</p></li>
+      <li><span class="v-ico"><svg aria-hidden="true"><use href="#i-euro"/></svg></span><p><b>Precio claro</b> antes de cualquier tratamiento</p></li>
+    </ul>
+  </section>
+
+  <!-- ============ SERVICIOS (mosaico) ============ -->
+  <section class="sec" id="servicios">
+    <div class="wrap">
+      <div class="sec__head reveal">
+        <span class="kicker">Servicios</span>
+        <h2>Todo lo que necesita, <span class="suave">en un solo sitio.</span></h2>
+      </div>
+      <div class="bento">
+        <a class="bento__t bento__t--grande foto reveal js-cita" data-motivo="Consulta / revisión" href="#cita">
+          <img src="https://images.unsplash.com/photo-1662973554490-93de9a077b75?w=1100&q=80&auto=format&fit=crop" width="1100" height="900" alt="" loading="lazy">
+          <span class="bento__txt"><b>Consulta y revisiones</b><small>Exploración completa y diagnóstico explicado con calma.</small></span>
+          <span class="bento__ir" aria-hidden="true"><svg><use href="#i-flecha"/></svg></span>
+        </a>
+        <a class="bento__t foto reveal js-cita" data-motivo="Vacunas o microchip" href="#cita">
+          <img src="https://images.unsplash.com/photo-1658337921250-10578c1372fa?w=700&q=80&auto=format&fit=crop" width="700" height="700" alt="" loading="lazy">
+          <span class="bento__txt"><b>Vacunas y microchip</b></span>
+          <span class="bento__ir" aria-hidden="true"><svg><use href="#i-flecha"/></svg></span>
+        </a>
+        <a class="bento__t bento__t--coral reveal js-cita" data-motivo="Análisis o pruebas" href="#cita">
+          <svg class="bento__ico" aria-hidden="true"><use href="#i-probeta"/></svg>
+          <span class="bento__txt"><b>Análisis y diagnóstico</b><small>Para saber qué le pasa y tratarlo a tiempo.</small></span>
+          <span class="bento__ir" aria-hidden="true"><svg><use href="#i-flecha"/></svg></span>
+        </a>
+        <a class="bento__t foto reveal js-cita" data-motivo="Consulta / revisión" href="#cita">
+          <img src="https://images.unsplash.com/photo-1596854307943-279e29c90c14?w=700&q=80&auto=format&fit=crop" width="700" height="700" alt="" loading="lazy">
+          <span class="bento__txt"><b>Gatos, sin estrés</b></span>
+          <span class="bento__ir" aria-hidden="true"><svg><use href="#i-flecha"/></svg></span>
+        </a>
+        <a class="bento__t bento__t--menta reveal js-cita" data-motivo="Esterilización / cirugía" href="#cita">
+          <svg class="bento__ico" aria-hidden="true"><use href="#i-cruz"/></svg>
+          <span class="bento__txt"><b>Cirugía y esterilización</b><small>Te explicamos todo antes y te acompañamos después.</small></span>
+          <span class="bento__ir" aria-hidden="true"><svg><use href="#i-flecha"/></svg></span>
+        </a>
+        <a class="bento__t bento__t--ancho foto reveal js-cita" data-motivo="Peluquería canina" href="#cita">
+          <img src="https://images.unsplash.com/photo-1591946614720-90a587da4a36?w=1100&q=80&auto=format&fit=crop" width="1100" height="600" alt="" loading="lazy">
+          <span class="bento__txt"><b>Peluquería canina</b><small>Baño, corte y uñas, a su ritmo.</small></span>
+          <span class="bento__ir" aria-hidden="true"><svg><use href="#i-flecha"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRIMERA VISITA ============ -->
+  <section class="sec visita" id="visita">
+    <div class="wrap">
+      <div class="sec__head reveal">
+        <span class="kicker">Tu primera visita</span>
+        <h2>Cuatro pasos, <span class="suave">y en cada uno sabes qué toca.</span></h2>
+      </div>
+      <ol class="pasos">
+        <li class="paso reveal"><span class="paso__n">01</span><h3>Pides cita</h3><p>Por la web, por WhatsApp o por teléfono. Te confirmamos la hora.</p></li>
+        <li class="paso reveal"><span class="paso__n">02</span><h3>Le conocemos</h3><p>Exploración completa y preguntas sobre su día a día. Sin prisas.</p></li>
+        <li class="paso reveal"><span class="paso__n">03</span><h3>Te lo explicamos</h3><p>Qué tiene, qué opciones hay y cuánto cuesta cada una, antes de empezar.</p></li>
+        <li class="paso reveal"><span class="paso__n">04</span><h3>Te avisamos</h3><p>Cuando le toque la vacuna o la revisión, te llega un mensaje.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ TIENDA ============ -->
+  <!-- EDITAR: categorías y marcas que vende la clínica. Sin venta online: se pregunta y se recoge en la clínica. -->
+  <section class="sec tienda" id="tienda">
+    <div class="wrap">
+      <div class="tienda__head reveal">
+        <div>
+          <span class="kicker">Tienda en la clínica</span>
+          <h2>Lo que le recomendamos, <span class="suave">aquí mismo.</span></h2>
+        </div>
+        <p>Te asesoramos en el mostrador según su edad, su peso y su salud. Pídelo por WhatsApp y te lo dejamos preparado.</p>
+      </div>
+      <div class="productos">
+        <article class="prod reveal"><div class="prod__foto foto" style="--foto-bg:#F4C98A"><img src="https://images.unsplash.com/photo-1589924691995-400dc9ecc119?w=700&q=80&auto=format&fit=crop" width="700" height="700" alt="Un comedero con pienso" loading="lazy"></div><h3>Alimentación</h3><p>Pienso y latas, también dietas veterinarias.</p></article>
+        <article class="prod reveal"><div class="prod__foto foto" style="--foto-bg:#F8D9DF"><img src="https://images.unsplash.com/photo-1568640347023-a616a30bc3bd?w=700&q=80&auto=format&fit=crop" width="700" height="700" alt="Premios con forma de hueso sobre fondo rosa" loading="lazy"></div><h3>Premios y snacks</h3><p>Para premiar sin pasarse con las calorías.</p></article>
+        <article class="prod reveal"><div class="prod__foto foto" style="--foto-bg:#9FD8D6"><img src="https://images.unsplash.com/photo-1535294435445-d7249524ef2e?w=700&q=80&auto=format&fit=crop" width="700" height="700" alt="Un juguete de goma rojo con forma de hueso" loading="lazy"></div><h3>Juguetes</h3><p>Resistentes, para morder y para pensar.</p></article>
+        <article class="prod reveal"><div class="prod__foto foto" style="--foto-bg:#F6D35B"><img src="https://images.unsplash.com/photo-1583511655826-05700d52f4d9?w=700&q=80&auto=format&fit=crop" width="700" height="700" alt="Un perro pequeño con ropa de abrigo" loading="lazy"></div><h3>Antiparasitarios y accesorios</h3><p>Pipetas, collares, correas y ropa de abrigo.</p></article>
+      </div>
+      <a class="btn btn--dark tienda__cta js-cita" data-motivo="Otro" href="#cita"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pídelo y te lo preparamos</a>
+    </div>
+  </section>
+
+  <!-- ============ OPINIONES (de ejemplo) ============ -->
+  <section class="sec opis-sec" id="opiniones">
+    <div class="wrap opiniones">
+      <div class="reveal">
+        <span class="kicker">Opiniones</span>
+        <h2 class="opis-h2">Lo que dicen <span class="suave">en Google.</span></h2>
+        <div class="nota" role="group" aria-label="Ejemplo de valoración en Google: 4,9 de 5">
+          <div class="nota__top" aria-hidden="true"><span class="nota__g">G</span><span>Opiniones en Google</span><span class="ejemplo">Ejemplo</span></div>
+          <p class="nota__num" aria-hidden="true"><b class="js-nota" data-nota="4.9">4,9</b><span>/5</span></p>
+          <span class="nota__estrellas" aria-hidden="true">
+            <span class="nota__estrellas-off"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
+            <span class="nota__estrellas-on" style="width:98%"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
+          </span>
+          <p class="nota__total" aria-hidden="true"><strong>Aquí va la nota real</strong> y el número de opiniones de la clínica</p>
+          <p class="nota__temas-tit">Lo que más repiten</p>
+          <ul class="chips"><li>El trato</li><li>La paciencia</li><li>El precio</li></ul>
+        </div>
+      </div>
+      <div class="opis">
+        <blockquote class="opi reveal"><div class="opi__top"><span class="stars" role="img" aria-label="5 estrellas"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><span class="opi__tag">Ejemplo</span></div><p>Aquí va una opinión real de Google de la clínica, copiada tal cual y con su permiso para mostrarla.</p><footer><span class="nota__g" aria-hidden="true">G</span>Opinión de ejemplo</footer></blockquote>
+        <blockquote class="opi reveal"><div class="opi__top"><span class="stars" role="img" aria-label="5 estrellas"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><span class="opi__tag">Ejemplo</span></div><p>Mejor las que hablan de algo concreto: el trato con un gato asustado, una operación, la peluquería.</p><footer><span class="nota__g" aria-hidden="true">G</span>Opinión de ejemplo</footer></blockquote>
+        <blockquote class="opi reveal"><div class="opi__top"><span class="stars" role="img" aria-label="5 estrellas"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><span class="opi__tag">Ejemplo</span></div><p>Tres opiniones bastan. Debajo, un enlace para leer todas en Google.</p><footer><span class="nota__g" aria-hidden="true">G</span>Opinión de ejemplo</footer></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DUDAS ============ -->
+  <section class="sec" id="dudas">
+    <div class="wrap">
+      <div class="sec__head sec__head--centro reveal">
+        <span class="kicker">Dudas</span>
+        <h2>Lo que más <span class="suave">nos preguntan.</span></h2>
+      </div>
+      <div class="faq reveal">
+        <details><summary>¿Hace falta pedir cita?</summary><p>Mejor con cita: así te atendemos sin esperas. Pídela aquí, a cualquier hora, y te confirmamos la hora.</p></details>
+        <details><summary>¿Cuánto cuesta una consulta?</summary><p>Te decimos el precio antes de empezar, y el de cada prueba o tratamiento antes de hacerlo. Sin sorpresas en la factura.</p></details>
+        <details><summary>¿Atendéis gatos?</summary><p>Sí, perros y gatos, con calma y a su ritmo.</p></details>
+        <details><summary>¿Trabajáis con mi seguro?</summary><p>Trabajamos con las principales aseguradoras de mascotas. Pregúntanos por la tuya.</p></details>
+        <details><summary>¿Y si es una urgencia y estáis cerradas?</summary><p>Ve a un hospital veterinario 24 h y después tráenos el informe: hacemos el seguimiento aquí.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CITA ============ -->
+  <section class="sec cita-sec" id="cita">
+    <div class="wrap">
+      <div class="sec__head reveal">
+        <span class="kicker">Pide cita</span>
+        <h2>En un minuto, <span class="suave">también fuera de horario.</span></h2>
+      </div>
+      <div class="cita">
+        <form class="form reveal" id="form-cita" novalidate>
+          <div class="form__row">
+            <div class="campo"><label for="f-nombre">Tu nombre</label><input id="f-nombre" name="nombre" autocomplete="name" required minlength="2" maxlength="80"><span class="error" aria-live="polite"></span></div>
+            <div class="campo"><label for="f-tel">Teléfono</label><input id="f-tel" name="telefono" type="tel" autocomplete="tel" inputmode="tel" required pattern="(\+34|0034)? ?[6789]( ?[0-9]){8}"><span class="error" aria-live="polite"></span></div>
+          </div>
+          <div class="form__row">
+            <div class="campo"><label for="f-mascota">Nombre de tu mascota</label><input id="f-mascota" name="mascota" required maxlength="60"><span class="error" aria-live="polite"></span></div>
+            <div class="campo"><label for="f-especie">Es un…</label><select id="f-especie" name="especie" required><option value="">Elige una opción</option><option>Perro</option><option>Gato</option><option>Otro</option></select><span class="error" aria-live="polite"></span></div>
+          </div>
+          <div class="form__row">
+            <div class="campo"><label for="f-motivo">Motivo</label><select id="f-motivo" name="motivo" required><option value="">Elige una opción</option><option>Consulta / revisión</option><option>Vacunas o microchip</option><option>Análisis o pruebas</option><option>Esterilización / cirugía</option><option>Peluquería canina</option><option>Otro</option></select><span class="error" aria-live="polite"></span></div>
+            <div class="campo"><label for="f-franja">¿Cuándo te va mejor?</label><select id="f-franja" name="franja"><option>Me da igual</option><option>Por la mañana</option><option>Por la tarde</option></select><span class="error"></span></div>
+          </div>
+          <div class="campo"><label for="f-msg">Cuéntanos algo más <span style="font-weight:400">(opcional)</span></label><textarea id="f-msg" name="mensaje" maxlength="800"></textarea><span class="error"></span></div>
+          <div class="hp" aria-hidden="true"><label for="f-web">No rellenar</label><input id="f-web" name="web" tabindex="-1" autocomplete="off"></div>
+          <div class="campo"><label class="check"><input type="checkbox" name="privacidad" required> <span>He leído y acepto la <a href="../../legal/privacidad.html">política de privacidad</a>.</span></label><span class="error" aria-live="polite"></span></div>
+          <button class="btn btn--primary" type="submit"><svg aria-hidden="true"><use href="#i-cal"/></svg>Pedir cita</button>
+          <p class="form__msg" role="status"></p>
+        </form>
+        <div class="info reveal">
+          <div class="info__card tarjeta">
+            <h3>Horario <span class="ejemplo">Ejemplo</span></h3>
+            <table class="horario" id="horario">
+              <tr data-d="1"><td>Lunes</td><td>9:30–14:00 · 16:30–20:30</td></tr>
+              <tr data-d="2"><td>Martes</td><td>9:30–14:00 · 16:30–20:30</td></tr>
+              <tr data-d="3"><td>Miércoles</td><td>9:30–14:00 · 16:30–20:30</td></tr>
+              <tr data-d="4"><td>Jueves</td><td>9:30–14:00 · 16:30–20:30</td></tr>
+              <tr data-d="5"><td>Viernes</td><td>9:30–14:00 · 16:30–20:30</td></tr>
+              <tr data-d="6"><td>Sábado</td><td>10:00–13:30</td></tr>
+              <tr data-d="0"><td>Domingo</td><td>Cerrado</td></tr>
+            </table>
+          </div>
+          <div class="info__card tarjeta tarjeta--oscura">
+            <h3>Dónde estamos</h3>
+            <p>Dirección de la clínica<br>Terrassa (Barcelona)</p>
+            <p class="info__links"><a href="tel:+34930000000">93 000 00 00</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p class="footer__grande" aria-hidden="true">tu clínica<span>.</span></p>
+    <div class="footer__grid">
+      <div><p>Plantilla de web para clínicas veterinarias de barrio. Los datos, el horario y las opiniones son de ejemplo.</p></div>
+      <div><h3>Contacto</h3><ul><li>Dirección de la clínica</li><li><a href="tel:+34930000000">93 000 00 00</a></li><li><a class="js-cita" href="#cita">Pide cita</a></li></ul></div>
+      <div><h3>Legal</h3><ul><li><a href="../../legal/aviso-legal.html">Aviso legal</a></li><li><a href="../../legal/privacidad.html">Política de privacidad</a></li><li><a href="../../legal/cookies.html">Política de cookies</a></li><li><button class="linklike" type="button" data-cookies-open>Configurar cookies</button></li></ul></div>
+    </div>
+    <p class="footer__bottom">Plantilla de demostración · Fotos de muestra: Unsplash</p>
+  </div>
+</footer>
+
+<a class="btn flota flota--amarilla js-cita" href="#cita"><svg aria-hidden="true"><use href="#i-cal"/></svg>Pide cita</a>
+
+<nav class="barra" aria-label="Acciones rápidas">
+  <a href="tel:+34930000000"><svg aria-hidden="true"><use href="#i-phone"/></svg>Llamar</a>
+  <a href="#tienda"><svg aria-hidden="true"><use href="#i-paw"/></svg>Tienda</a>
+  <a class="barra__cta js-cita" href="#cita"><svg aria-hidden="true"><use href="#i-cal"/></svg>Pide cita</a>
+</nav>
+
+<div class="cookies" id="cookies" role="dialog" aria-modal="false" aria-labelledby="cookies-t" hidden>
+  <h2 id="cookies-t">Tu privacidad</h2>
+  <p>Usamos cookies propias necesarias para que la web funcione. Con tu permiso, usaremos también cookies de análisis. Más información en la <a href="../../legal/cookies.html">política de cookies</a>.</p>
+  <div class="cookies__prefs" id="cookies-prefs" hidden>
+    <label class="check"><input type="checkbox" checked disabled> <span><strong>Necesarias</strong>: siempre activas.</span></label>
+    <label class="check"><input type="checkbox" id="ck-analitica"> <span><strong>Análisis</strong>: estadísticas anónimas de visitas.</span></label>
+    <label class="check"><input type="checkbox" id="ck-externos"> <span><strong>Contenido externo</strong>: mapas.</span></label>
+  </div>
+  <div class="cookies__btns">
+    <button class="btn btn--primary btn--sm" type="button" data-ck="rechazar">Rechazar</button>
+    <button class="btn btn--ghost btn--sm" type="button" data-ck="configurar">Configurar</button>
+    <button class="btn btn--primary btn--sm" type="button" data-ck="aceptar">Aceptar</button>
+  </div>
+</div>
+
+<script src="../../assets/js/main.js" defer></script>
+</body>
+</html>

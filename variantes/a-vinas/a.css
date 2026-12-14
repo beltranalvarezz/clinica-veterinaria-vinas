@@ -1,0 +1,110 @@
+/* ============ Variante A · Viñas · editorial cálido ============ */
+:root{
+  --bg:#FBF6EE; --bg-2:#F3E9DA; --card:#fff;
+  --ink:#1B2A25; --muted:#56635E; --line:#EADFCF; --line-2:#D8CCB8;
+  --brand:#1F4D3F; --brand-soft:#E3EEE8;
+  --acc:#B4482A; --acc-soft:#F6DED3;
+  --display:"Fraunces",Georgia,serif; --display-w:600; --display-ls:-.035em;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --radius:26px; --shadow:0 26px 50px -32px rgba(31,77,63,.5); --max:1240px;
+  --header-bg:rgba(251,246,238,.86);
+}
+h1 em,h2 em{font-style:italic;color:var(--acc);font-weight:500}
+.punto{color:var(--acc)}
+
+/* ---------- inicio ---------- */
+.hero{padding:clamp(7.5rem,12vw,9rem) 0 clamp(3rem,6vw,5rem)}
+.hero__grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(2rem,5vw,5rem);align-items:center}
+.hero h1{font-size:clamp(3.2rem,7.4vw,7rem);margin:1.4rem 0 1.4rem;line-height:.95}
+.hero__lead{font-size:clamp(1.1rem,1.6vw,1.3rem);color:var(--muted);max-width:33rem}
+.hero__ctas{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+.hero__media{position:relative}
+.hero__foto{border-radius:40px;aspect-ratio:4/5;box-shadow:0 40px 80px -40px rgba(31,77,63,.55)}
+.flot{position:absolute;background:#fff;border-radius:22px;box-shadow:0 24px 50px -24px rgba(0,0,0,.35);padding:1rem 1.15rem;line-height:1.25;font-size:.9rem;animation:flot 7s ease-in-out infinite}
+.flot--nota{left:-2.2rem;bottom:2.4rem;display:grid;gap:.15rem;min-width:170px}
+.flot--nota b{font-family:var(--display);font-size:2.8rem;line-height:1;color:var(--brand);letter-spacing:-.04em}
+.flot--nota span:last-child{color:var(--muted);font-weight:600}
+.serv__media img[src*="1654895716780"]{object-position:center 30%}
+.flot--cita{right:-1rem;top:2.2rem;display:flex;gap:.7rem;align-items:center;max-width:240px;animation-delay:-3.5s}
+.flot__ico{width:40px;height:40px;border-radius:12px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;flex:none}
+.flot__ico svg{width:22px;height:22px}
+@keyframes flot{50%{transform:translateY(-10px)}}
+@media (max-width:1320px){.flot--cita{right:.8rem}}
+@media (max-width:900px){
+  .hero__grid{grid-template-columns:1fr}
+  .hero__media{max-width:520px;width:100%;margin-inline:auto}
+  .flot--nota{left:.8rem;bottom:.8rem}
+  .flot--cita{right:.8rem;top:.8rem;max-width:210px}
+}
+
+.cinta__pista{font-style:italic;color:var(--brand)}
+
+/* ---------- servicios ---------- */
+.serv__panel{overflow:hidden;padding:.6rem}
+.foto--icono{background:linear-gradient(135deg,var(--brand-soft),var(--acc-soft))}
+.foto--icono svg{width:28%;height:auto;color:var(--brand);opacity:.8}
+.serv__cuerpo h3{font-family:var(--display);font-weight:600;font-size:clamp(1.6rem,2.6vw,2.1rem);letter-spacing:-.03em}
+.seguros{margin-top:2rem;display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.2rem;padding:1.3rem 1.5rem;border-radius:var(--radius);background:var(--bg-2)}
+.seguros .chips li{background:#fff;color:var(--ink)}
+
+/* ---------- por qué: caja verde grande ---------- */
+.porque__caja{background:radial-gradient(120% 90% at 0% 0%,#2D6A57 0%,var(--brand) 45%,#163A2F 100%);color:#fff;border-radius:44px;padding:clamp(2rem,5vw,4.5rem)}
+.porque__head{max-width:46rem;margin-bottom:clamp(2rem,4vw,3rem)}
+.porque__head .kicker{color:#F9C9B5}
+.porque__head h2 em{color:#F9C9B5}
+.porque__head p{color:#CFE2D9;font-size:1.12rem;margin-top:1rem}
+.porque__grid{display:grid;grid-template-columns:1.1fr 1fr 1fr;grid-template-rows:auto auto;gap:1rem}
+.porque__foto{grid-row:span 2;border-radius:28px;min-height:420px}
+.valor{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:28px;padding:1.6rem;display:flex;flex-direction:column;gap:.5rem}
+.valor:last-child{grid-column:span 2}
+.valor__n{font-family:var(--display);font-size:2.6rem;color:#F9C9B5;line-height:1}
+.valor h3{font-family:var(--display);font-weight:600;font-size:1.6rem}
+.valor p{font-size:1.1rem;color:#E4EFEA;font-style:italic}
+.valor footer{margin-top:auto;font-size:.82rem;color:#A9C6BA}
+@media (max-width:900px){.porque__grid{grid-template-columns:1fr}.porque__foto{grid-row:auto;min-height:300px}.valor:last-child{grid-column:auto}}
+
+/* ---------- peluquería ---------- */
+.pelu__grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(2rem,5vw,5rem);align-items:center}
+.pelu__foto{border-radius:40px;aspect-ratio:4/5}
+.pelu__tag{position:absolute;left:1.2rem;top:1.2rem;background:#fff;border-radius:999px;padding:.45rem .9rem;font-weight:700;font-size:.85rem;box-shadow:var(--shadow)}
+.pelu__txt p{color:var(--muted);font-size:1.12rem;margin-top:1.1rem;max-width:34rem}
+.pelu__txt p.pelu__cita{font-family:var(--display);font-style:italic;font-size:1.35rem;color:var(--ink);border-left:3px solid var(--acc);padding-left:1.1rem;margin-top:1.6rem;line-height:1.35}
+.pelu__cita span{display:block;font:600 .85rem var(--body);font-style:normal;color:var(--muted);margin-top:.5rem}
+@media (max-width:900px){.pelu__grid{grid-template-columns:1fr}.pelu__foto{max-width:480px}}
+
+/* ---------- opiniones ---------- */
+.opis-sec{background:radial-gradient(ellipse 50% 60% at 6% 40%,var(--brand-soft),transparent 70%),radial-gradient(ellipse 45% 55% at 96% 80%,var(--acc-soft),transparent 70%),var(--bg)}
+.opis-h2{margin-bottom:1.8rem;max-width:14ch}
+
+/* ---------- equipo ---------- */
+.equipo{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.persona{display:flex;gap:1.3rem;align-items:center;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem 1.6rem}
+.persona__ini{width:84px;height:84px;border-radius:24px;background:var(--brand);color:var(--bg);display:grid;place-items:center;font-family:var(--display);font-size:2.6rem;flex:none}
+.persona__ini--b{background:var(--acc)}
+.persona p{color:var(--muted)}
+@media (max-width:700px){.equipo{grid-template-columns:1fr}}
+
+/* ---------- urgencias ---------- */
+.urg-sec{padding:0 0 clamp(4.5rem,9vw,8rem)}
+.urg{display:grid;grid-template-columns:.8fr 1.2fr;gap:2rem;align-items:center;background:var(--ink);color:#fff;border-radius:36px;padding:clamp(1.8rem,4vw,3.2rem)}
+.urg h2{font-size:clamp(2rem,4vw,3.2rem)}
+.urg .kicker{color:#F9C9B5}
+.urg__pasos{list-style:none;counter-reset:p;display:grid;gap:.9rem}
+.urg__pasos li{counter-increment:p;position:relative;padding-left:3rem;min-height:34px;color:#D9E3DF}
+.urg__pasos li::before{content:counter(p);position:absolute;left:0;top:-.1rem;width:34px;height:34px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;display:grid;place-items:center}
+.urg__pasos strong{color:#fff}
+.urg .pendiente{color:#F9C9B5}
+@media (max-width:860px){.urg{grid-template-columns:1fr}}
+
+/* ---------- cita ---------- */
+.cita-sec{background:var(--bg-2);border-radius:44px 44px 0 0}
+.info__links{margin-top:.6rem;font-weight:700}
+.info__links a{color:var(--brand)}
+.mapa{background:var(--brand);color:#D5E5DD}
+
+/* ---------- pie ---------- */
+.footer{background:var(--brand);color:#CFE0D8}
+.footer a{color:#fff}
+.footer h3{color:#fff}
+.footer__grande{font-family:var(--display);font-weight:600;font-size:clamp(5rem,18vw,14rem);line-height:.8;letter-spacing:-.05em;color:#fff;margin-bottom:2.5rem}
+.footer__grande span{color:#F9C9B5}
