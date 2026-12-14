@@ -73,6 +73,22 @@ const CONFIG = {
     $$('.reveal').forEach(el => io.observe(el));
   } else $$('.reveal').forEach(el => el.classList.add('is-in'));
 
+  /* ---------- la nota de Google sube de 0 a 4,8 al verla ---------- */
+  const notaEl = $('.js-nota');
+  if (notaEl && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const fin = parseFloat(notaEl.dataset.nota), estrellas = $('.nota__estrellas-on'), ancho = estrellas ? estrellas.style.width : '';
+    const pinta = v => { notaEl.textContent = v.toFixed(1).replace('.', ','); if (estrellas) estrellas.style.width = (v / 5 * 100) + '%'; };
+    pinta(0);
+    const ioNota = new IntersectionObserver(es => {
+      if (!es[0].isIntersecting) return;
+      ioNota.disconnect();
+      const t0 = performance.now(), dur = 1400;
+      const paso = t => { const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3); pinta(fin * e); if (p < 1) requestAnimationFrame(paso); else if (estrellas) estrellas.style.width = ancho; };
+      requestAnimationFrame(paso);
+    }, { threshold: .5 });
+    ioNota.observe(notaEl);
+  }
+
   /* ---------- botones "Pide cita" ---------- */
   $$('.js-cita').forEach(a => a.addEventListener('click', e => {
     if (CONFIG.bookingUrl) { e.preventDefault(); window.open(CONFIG.bookingUrl, '_blank', 'noopener'); return; }

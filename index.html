@@ -401,37 +401,57 @@
   </section>
 
   <!-- ============ OPINIONES ============ -->
-  <section class="sec" id="opiniones">
-    <div class="wrap">
-      <div class="opi__top reveal">
-        <div>
-          <span class="kicker">Opiniones</span>
-          <h2>Más de 200 familias de Terrassa nos ponen 5 estrellas</h2>
-        </div>
-        <div class="nota-google">
-          <b>4,8</b>
-          <div>
-            <span class="stars" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
-            <p>222 opiniones en Google</p>
-            <a href="https://www.google.com/maps/search/?api=1&amp;query=Cl%C3%ADnica%20Veterinaria%20Vi%C3%B1as%20Terrassa" target="_blank" rel="noopener">Ver todas en Google<span class="visually-hidden"> (se abre en una pestaña nueva)</span></a>
+  <!-- EDITAR: nota y número de opiniones (Google Maps, 14/12/2026: 4,8 con 222). Si cambian, cambia data-nota, el texto y el ancho de .nota__estrellas-on (nota ÷ 5). -->
+  <section class="sec opi" id="opiniones">
+    <div class="wrap opi__grid">
+      <div class="opi__lado reveal">
+        <span class="kicker">Opiniones</span>
+        <h2>Lo que dicen las familias <em class="acento">de Terrassa</em>.</h2>
+        <div class="nota" role="group" aria-label="Valoración en Google: 4,8 de 5, con 222 opiniones">
+          <div class="nota__top" aria-hidden="true">
+            <span class="nota__g">G</span>
+            <span>Opiniones en Google</span>
+            <span class="nota__puntos">···</span>
           </div>
+          <p class="nota__num" aria-hidden="true"><b class="js-nota" data-nota="4.8">4,8</b><span>/5</span></p>
+          <span class="nota__estrellas" aria-hidden="true">
+            <span class="nota__estrellas-off"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
+            <span class="nota__estrellas-on" style="width:96%"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
+          </span>
+          <p class="nota__total" aria-hidden="true"><strong>222 opiniones</strong> en Google</p>
+          <p class="nota__temas-tit">Lo que más repiten</p>
+          <ul class="nota__temas">
+            <li>El precio</li>
+            <li>La sinceridad</li>
+            <li>La vocación</li>
+          </ul>
+          <a class="btn btn--ghost btn--sm" href="https://www.google.com/maps/search/?api=1&amp;query=Cl%C3%ADnica%20Veterinaria%20Vi%C3%B1as%20Terrassa" target="_blank" rel="noopener">Leer las 222 en Google<span class="visually-hidden"> (se abre en una pestaña nueva)</span></a>
         </div>
       </div>
       <div class="opiniones">
         <blockquote class="opinion reveal">
-          <span class="stars" role="img" aria-label="5 estrellas"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
+          <div class="opinion__top">
+            <span class="stars" role="img" aria-label="5 estrellas"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
+            <span class="opinion__tag">Consulta</span>
+          </div>
           <p>“Muy contentos con el trato a nuestra mini. Susana, la veterinaria, es cercana y muy profesional. Calidad y precio van unidos. Gracias por cuidar a mis mascotas durante tantos años.”</p>
-          <footer>Opinión en Google</footer>
+          <footer><span class="nota__g" aria-hidden="true">G</span>Opinión en Google</footer>
         </blockquote>
         <blockquote class="opinion reveal">
-          <span class="stars" role="img" aria-label="5 estrellas"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
+          <div class="opinion__top">
+            <span class="stars" role="img" aria-label="5 estrellas"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
+            <span class="opinion__tag">Visitas y peluquería</span>
+          </div>
           <p>“Hace más de un año que llevo a mi perrito Leo a sus visitas y a la pelu. Susana y Alba son unas increíbles profesionales y se nota que hacen su trabajo por vocación.”</p>
-          <footer>Opinión en Google</footer>
+          <footer><span class="nota__g" aria-hidden="true">G</span>Opinión en Google</footer>
         </blockquote>
         <blockquote class="opinion reveal">
-          <span class="stars" role="img" aria-label="5 estrellas"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
+          <div class="opinion__top">
+            <span class="stars" role="img" aria-label="5 estrellas"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
+            <span class="opinion__tag">Peluquería</span>
+          </div>
           <p>“Recomiendo muchísimo a Alba para la peluquería: salen siempre guapísimos y el perro sale encantado, sin nada de miedo.”</p>
-          <footer>Opinión en Google</footer>
+          <footer><span class="nota__g" aria-hidden="true">G</span>Opinión en Google</footer>
         </blockquote>
       </div>
     </div>
