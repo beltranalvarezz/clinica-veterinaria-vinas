@@ -165,3 +165,29 @@ h2{font-size:clamp(2.3rem,5.4vw,4.4rem)}
 /* ---------- botón flotante amarillo ---------- */
 .flota--amarilla{background:var(--amarillo);color:var(--ink)}
 .barra a.barra__cta{background:var(--acc)}
+
+/* ---------- páginas legales ---------- */
+.legal{padding:120px .75rem 4rem}
+.legal .wrap{max-width:860px;background:var(--card);border:1px solid var(--line);border-radius:36px;padding:clamp(1.6rem,5vw,3.6rem)}
+.legal h1{font-size:clamp(2.4rem,6vw,4.2rem);line-height:.95;letter-spacing:-.06em;margin-bottom:1rem}
+.legal h2{font-size:1.45rem;letter-spacing:-.035em;margin:2.4rem 0 .7rem}
+.legal p,.legal li{margin-bottom:.8rem;color:var(--muted)}
+.legal strong,.legal b{color:var(--ink)}
+.legal ul{padding-left:1.3rem}
+.legal a{color:var(--ink);font-weight:600;text-decoration-color:var(--acc);text-underline-offset:3px}
+.legal table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:.93rem}
+.legal th,.legal td{border:1px solid var(--line);padding:.65rem;text-align:left;vertical-align:top}
+.legal th{background:var(--bg);color:var(--ink)}
+@media (max-width:640px){.legal table{display:block;overflow-x:auto}}
+.footer--sub{padding-bottom:3rem}
+
+/* ---------- 404 ---------- */
+.e404{padding:96px .75rem .75rem}
+.e404__caja{min-height:min(760px,calc(100svh - 110px));border-radius:44px;display:grid;place-content:center;justify-items:center;text-align:center;padding:4rem 1.2rem;color:#fff;
+  background:radial-gradient(90% 70% at 20% 10%,#24706B 0%,transparent 60%),radial-gradient(70% 60% at 90% 100%,#1B4F57 0%,transparent 60%),var(--ink)}
+.e404__pata{width:66px;height:66px;border-radius:20px;background:var(--acc);color:#fff;display:grid;place-items:center;rotate:-8deg;margin-bottom:1.2rem;box-shadow:0 18px 40px -16px rgba(255,107,74,.8)}
+.e404__pata svg{width:36px;height:36px}
+.e404__num{font-weight:800;font-size:clamp(7rem,24vw,15rem);line-height:.8;letter-spacing:-.08em;color:transparent;-webkit-text-stroke:2px #9FE3C8}
+.e404 h1{font-size:clamp(2rem,5vw,3.6rem);letter-spacing:-.055em;margin:1.4rem 0 .8rem}
+.e404 p{color:#CFE2DE;font-size:1.15rem;max-width:30rem;margin:0 auto 2rem}
+.logo small{white-space:nowrap}
