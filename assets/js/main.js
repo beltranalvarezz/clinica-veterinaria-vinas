@@ -4,7 +4,7 @@
  * funciona igual y el formulario pide al visitante que llame.
  */
 const CONFIG = Object.assign({
-  whatsapp: '',        // número de WhatsApp de la clínica con prefijo, solo cifras. Ej: '34612345678'
+  whatsapp: '34674605241', // TEMPORAL para la demo: número de Beltrán. Cambiar por el WhatsApp de la clínica (con prefijo, solo cifras)
   email: '',           // correo donde llegan las peticiones de cita (si no hay WhatsApp)
   bookingUrl: '',      // enlace de la herramienta de reservas, si la contratan (abre en vez del formulario)
   ga4: '',             // ID de Google Analytics 4 (G-XXXXXXX). Solo se carga si el visitante acepta
