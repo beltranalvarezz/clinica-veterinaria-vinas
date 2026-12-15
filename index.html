@@ -4,11 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Veterinaria en Terrassa · Clínica Veterinaria Viñas</title>
-  <meta name="description" content="Veterinaria de barrio en Terrassa con trato cercano, honesto y precios justos. Consultas, vacunas, cirugía y peluquería canina. 4,8★ en Google. Pide cita.">
+  <meta name="description" content="Veterinaria de barrio en Terrassa con trato cercano, honesto y precios justos. Consultas, vacunas, análisis, cirugía y peluquería canina. 4,8★ en Google. Pide cita.">
   <link rel="canonical" href="https://beltranalvarezz.github.io/clinica-veterinaria-vinas/">
-  <meta name="theme-color" content="#1F4D3F">
-
-  <!-- Vista previa al compartir -->
+  <meta name="theme-color" content="#0E2A2B">
+  <link rel="icon" href="assets/iconos/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/iconos/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/iconos/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/web.css">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_ES">
   <meta property="og:site_name" content="Clínica Veterinaria Viñas">
@@ -20,399 +25,195 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Clínica Veterinaria Viñas, veterinaria en Terrassa">
   <meta name="twitter:card" content="summary_large_image">
-
-  <link rel="icon" href="assets/iconos/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="assets/iconos/favicon-32.png" sizes="32x32" type="image/png">
-  <link rel="apple-touch-icon" href="assets/iconos/apple-touch-icon.png">
-  <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/styles.css">
-
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "VeterinaryCare",
     "name": "Clínica Veterinaria Viñas",
     "alternateName": "Centre Veterinari Viñas",
-    "url": "https://beltranalvarezz.github.io/clinica-veterinaria-vinas/",
-    "image": "https://beltranalvarezz.github.io/clinica-veterinaria-vinas/assets/imagenes/og-image.jpg",
     "telephone": "+34937804266",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Carrer de Pitàgores, 82",
-      "addressLocality": "Terrassa",
-      "postalCode": "08224",
-      "addressRegion": "Barcelona",
-      "addressCountry": "ES"
-    },
+    "address": { "@type": "PostalAddress", "streetAddress": "Carrer de Pitàgores, 82", "addressLocality": "Terrassa", "postalCode": "08224", "addressRegion": "Barcelona", "addressCountry": "ES" },
     "geo": { "@type": "GeoCoordinates", "latitude": 41.5674791, "longitude": 2.0048298 },
+    "sameAs": ["https://www.instagram.com/clinicaveterinariavinas/"],
     "openingHoursSpecification": [
       { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Wednesday","Thursday","Friday"], "opens": "10:00", "closes": "13:30" },
       { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Wednesday","Thursday","Friday"], "opens": "16:30", "closes": "20:00" }
-    ],
-    "hasMap": "https://www.google.com/maps/search/?api=1&query=Cl%C3%ADnica%20Veterinaria%20Vi%C3%B1as%20Terrassa"
+    ]
   }
   </script>
-  <script>(function(d){d.classList.replace('no-js','js');try{var c=document.createElement('canvas');if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&(c.getContext('webgl2')||c.getContext('webgl')))d.classList.add('quiere-3d')}catch(e){}})(document.documentElement)</script>
+  <!-- Datos de la clínica (teléfono, horario, mapa): los toma de assets/js/main.js -->
+  <script>document.documentElement.classList.replace('no-js','js')</script>
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
-<div class="progreso" aria-hidden="true"><span></span></div>
 
-<!-- Iconos -->
+<!-- FOTOS: de Unsplash (licencia libre), enlazadas para el borrador. Antes de publicar la web definitiva,
+     sustituirlas por fotos de la clínica o guardarlas en esta carpeta. -->
+
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="i-paw" viewBox="0 0 24 24"><g fill="currentColor"><ellipse cx="6" cy="9.5" rx="2.1" ry="2.7"/><ellipse cx="10" cy="5.6" rx="2.1" ry="2.8"/><ellipse cx="14.4" cy="5.6" rx="2.1" ry="2.8"/><ellipse cx="18.3" cy="9.5" rx="2.1" ry="2.7"/><path d="M12.2 11.2c-3 0-6.2 4.2-6.2 6.6 0 1.9 1.5 2.7 3.1 2.7 1.3 0 2-.6 3.1-.6s1.8.6 3.1.6c1.6 0 3.1-.8 3.1-2.7 0-2.4-3.2-6.6-6.2-6.6z"/></g></symbol>
     <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
-    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a9.9 9.9 0 0 0-8.5 15L2 22l5.1-1.4A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2c.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></symbol>
     <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4.5" width="18" height="16.5" rx="3"/><path d="M3 10h18M8 2.5v4M16 2.5v4M8 14h2M14 14h2M8 17.5h2"/></g></symbol>
     <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2l-5.9 3.2 1.3-6.5L2.5 9.3l6.6-.8z"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M4 12.5l5 5L20 6.5"/></symbol>
-    <symbol id="i-steto" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v5a5 5 0 0 0 10 0V3"/><path d="M10 13v2a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="11" r="2"/></g></symbol>
-    <symbol id="i-jeringa" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2l4 4M20 4l-4 4M15 5l4 4M14 6L5 15l-1 5 5-1 9-9M8 12l2 2M11 9l2 2"/></g></symbol>
-    <symbol id="i-pastilla" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2.5" y="8" width="19" height="8" rx="4" transform="rotate(-40 12 12)"/><path d="M9.5 9l5.2 6"/></g></symbol>
-    <symbol id="i-cruz" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7.5-4.6-9.2-9.5C1.6 7.8 4 4 7.6 4c2 0 3.4 1.1 4.4 2.5C13 5.1 14.4 4 16.4 4 20 4 22.4 7.8 21.2 11.5 19.5 16.4 12 21 12 21z"/><path d="M12 9v6M9 12h6"/></g></symbol>
-    <symbol id="i-tijeras" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/></g></symbol>
-    <symbol id="i-probeta" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6.5L4.8 18.2A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-2.8L14 9.5V3"/><path d="M7.5 15h9"/></g></symbol>
-    <symbol id="i-hueso" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M8.5 15.5l7-7a2.5 2.5 0 1 1 3.3-3.3 2.5 2.5 0 1 1-3.3 3.3M8.5 15.5a2.5 2.5 0 1 1-3.3 3.3 2.5 2.5 0 1 1 3.3-3.3"/></symbol>
-    <symbol id="i-gota" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/></g></symbol>
-    <symbol id="i-corazon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 20s-7.5-4.6-9.2-9.5C1.6 6.8 4 3 7.6 3c2 0 3.4 1.1 4.4 2.5C13 4.1 14.4 3 16.4 3 20 3 22.4 6.8 21.2 10.5 19.5 15.4 12 20 12 20z"/></symbol>
-    <symbol id="i-escudo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></g></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></g></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-flecha" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M8 7h9v9"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a9.9 9.9 0 0 0-8.5 15L2 22l5.1-1.4A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></symbol>
+    <symbol id="i-probeta" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6.5L4.8 18.2A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-2.8L14 9.5V3"/><path d="M7.5 15h9"/></g></symbol>
+    <symbol id="i-cruz" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7.5-4.6-9.2-9.5C1.6 7.8 4 4 7.6 4c2 0 3.4 1.1 4.4 2.5C13 5.1 14.4 4 16.4 4 20 4 22.4 7.8 21.2 11.5 19.5 16.4 12 21 12 21z"/><path d="M12 9v6M9 12h6"/></g></symbol>
+    <symbol id="i-campana" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></g></symbol>
+    <symbol id="i-reloj" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
+    <symbol id="i-escudo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></g></symbol>
+    <symbol id="i-euro" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6.5A7 7 0 1 0 18 17.5"/><path d="M4 10h9M4 14h9"/></g></symbol>
   </defs>
 </svg>
 
 <header class="header" id="header">
   <div class="wrap header__in">
     <a class="logo" href="#inicio">
-      <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="15" fill="#1F4D3F"/><use href="#i-paw" x="9" y="9" width="30" height="30" style="color:#FBF6EE"/></svg>
-      <span><b>Viñas</b><small>Clínica veterinaria</small></span>
+      <span class="logo__mark"><svg aria-hidden="true"><use href="#i-paw"/></svg></span>
+      <span><b>Viñas</b><small>Veterinaria · Terrassa</small></span>
     </a>
-    <button class="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><svg><use href="#i-menu"/></svg></button>
+    <button class="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
     <nav class="nav" id="nav" aria-label="Principal">
       <a href="#servicios">Servicios</a>
-      <a href="#plan">Plan Viñas</a>
-      <a href="#equipo">Equipo</a>
+      <a href="#visita">Primera visita</a>
+      <a href="#tienda">Tienda</a>
       <a href="#opiniones">Opiniones</a>
-      <a href="#urgencias">Urgencias</a>
-      <a class="btn btn--primary btn--sm js-cita" href="#cita"><svg><use href="#i-cal"/></svg>Pide cita</a>
+      <a href="#donde">Dónde estamos</a>
+      <a class="btn btn--dark btn--sm js-cita" href="#cita">Pide cita</a>
     </nav>
   </div>
 </header>
 
 <main id="contenido">
 
-  <!-- ============ ESCENA 3D CON SCROLL (inicio + "Un día en Viñas") ============ -->
-  <div class="escena" id="escena">
-  <div class="escena__fondo" aria-hidden="true">
-    <canvas id="lienzo3d"></canvas>
-    <p class="cap-pista">Toca al perro o al gato: les encantan los mimos</p>
-    <div class="escena__dots"><span class="on"></span><span></span><span></span><span></span><span></span></div>
-  </div>
-
   <!-- ============ INICIO ============ -->
-  <section class="hero" id="inicio" data-cap="0">
-    <div class="wrap hero__grid">
-      <div>
-        <p class="estado" id="estado" aria-live="polite"><span class="estado__dot"></span><span class="estado__txt">Horario: lun, mié, jue y vie</span></p>
-        <h1>Tu veterinaria de barrio en Terrassa, <em class="acento">honesta</em> y cercana.</h1>
-        <p class="hero__lead">Cuidamos a tu perro o gato como si fuera nuestro y te explicamos las cosas claras, sin venderte lo que no necesita. Consultas, vacunas, análisis, cirugía y peluquería canina en Carrer de Pitàgores.</p>
+  <section class="hero" id="inicio">
+    <div class="hero__caja">
+      <figure class="hero__pic hero__pic--1 foto"><img src="https://images.unsplash.com/photo-1641895560055-423034f149ac?w=700&q=80&auto=format&fit=crop" width="700" height="875" alt="Un perro contento sobre fondo amarillo" fetchpriority="high"></figure>
+      <figure class="hero__pic hero__pic--2 foto"><img src="https://images.unsplash.com/photo-1596854307809-6e754c522f95?w=700&q=80&auto=format&fit=crop" width="700" height="700" alt="Un gato atigrado naranja sobre fondo rosa"></figure>
+      <figure class="hero__pic hero__pic--3 foto"><img src="https://images.unsplash.com/photo-1662973544396-2885509b1d90?w=700&q=80&auto=format&fit=crop" width="700" height="525" alt="Un perro cogiendo un premio de la mano sobre fondo azul"></figure>
+
+      <div class="hero__ui hero__ui--estado" aria-hidden="true"><span class="punto-vivo"></span>Abierto · hasta las 20:00</div>
+      <div class="hero__ui hero__ui--wa" aria-hidden="true"><span class="hero__ico"><svg><use href="#i-campana"/></svg></span><span><b>Le toca la vacuna a Lola</b><small>Recordatorio por WhatsApp</small></span></div>
+
+      <div class="hero__txt">
+        <p class="estado" id="estado" aria-live="polite"><span class="estado__dot"></span><span class="estado__txt">Lunes, miércoles, jueves y viernes</span></p>
+        <h1>Cuidamos de quien <span class="hueco">más quieres</span><span class="punto">.</span></h1>
+        <p class="hero__lead">Veterinaria de barrio para perros y gatos. Pide cita en un minuto, también cuando estamos cerradas.</p>
         <div class="hero__ctas">
-          <a class="btn btn--primary js-cita" href="#cita"><svg><use href="#i-cal"/></svg>Pide cita</a>
-          <a class="btn btn--ghost" href="tel:+34937804266"><svg><use href="#i-phone"/></svg>937 80 42 66</a>
+          <a class="btn btn--primary js-cita" href="#cita"><svg aria-hidden="true"><use href="#i-cal"/></svg>Pide cita</a>
+          <a class="btn btn--claro" href="#servicios">Ver servicios</a>
         </div>
-        <p class="hero__trust">
-          <span class="stars" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
-          <span><strong>4,8 de 5</strong> · más de 220 opiniones en Google</span>
-        </p>
-      </div>
-
-      <div class="hero__art">
-        <div class="hero__blob" aria-hidden="true"></div>
-        <svg class="hero__pets" viewBox="0 0 520 520" role="img" aria-label="Ilustración de un perro y un gato sonrientes">
-          <!-- decoración -->
-          <g fill="#FBF6EE" opacity=".18"><use href="#i-paw" x="70" y="70" width="46" height="46"/><use href="#i-paw" x="420" y="120" width="34" height="34"/><use href="#i-paw" x="400" y="400" width="40" height="40"/></g>
-          <path d="M405 210c-8-12-26-6-24 7 2 10 24 22 24 22s22-12 24-22c2-13-16-19-24-7z" fill="#F6DED3"/>
-          <!-- perro -->
-          <g>
-            <path d="M120 520c0-90 35-150 82-150s82 60 82 150z" fill="#D07A3D"/>
-            <path d="M160 520c0-60 18-105 42-105s42 45 42 105z" fill="#F2C08A"/>
-            <rect x="140" y="372" width="124" height="22" rx="11" fill="#2E2E2E"/>
-            <circle cx="202" cy="404" r="12" fill="#B8B8B8" stroke="#8E8E8E" stroke-width="2"/>
-            <ellipse cx="128" cy="250" rx="36" ry="78" transform="rotate(22 128 250)" fill="#B95A2E"/>
-            <ellipse cx="276" cy="250" rx="36" ry="78" transform="rotate(-22 276 250)" fill="#B95A2E"/>
-            <ellipse cx="202" cy="275" rx="92" ry="98" fill="#D07A3D"/>
-            <ellipse cx="202" cy="236" rx="30" ry="46" fill="#F2C08A" opacity=".55"/>
-            <ellipse cx="202" cy="330" rx="56" ry="42" fill="#F2C08A"/>
-            <circle cx="166" cy="262" r="10" fill="#2A1E17"/><circle cx="169" cy="258" r="3.2" fill="#fff"/>
-            <circle cx="238" cy="262" r="10" fill="#2A1E17"/><circle cx="241" cy="258" r="3.2" fill="#fff"/>
-            <ellipse cx="202" cy="310" rx="19" ry="13" fill="#2A1E17"/>
-            <path d="M202 323v13" stroke="#2A1E17" stroke-width="3.5" stroke-linecap="round"/>
-            <path d="M178 338q24 22 48 0" fill="none" stroke="#2A1E17" stroke-width="3.5" stroke-linecap="round"/>
-            <path d="M194 346q8 22 16 0z" fill="#E7747B"/>
-          </g>
-          <!-- gato -->
-          <g>
-            <ellipse cx="372" cy="470" rx="78" ry="88" fill="#5A5A5A"/>
-            <ellipse cx="372" cy="480" rx="40" ry="60" fill="#E0E0E0"/>
-            <path d="M300 310l12-82 46 52z" fill="#5A5A5A"/><path d="M444 310l-12-82-46 52z" fill="#5A5A5A"/>
-            <path d="M312 300l6-48 26 32z" fill="#F3A5B5"/><path d="M432 300l-6-48-26 32z" fill="#F3A5B5"/>
-            <ellipse cx="372" cy="330" rx="74" ry="64" fill="#5A5A5A"/>
-            <ellipse cx="346" cy="326" rx="11" ry="13" fill="#C9C21E"/><ellipse cx="346" cy="327" rx="3.5" ry="10" fill="#1E1A17"/>
-            <ellipse cx="398" cy="326" rx="11" ry="13" fill="#C9C21E"/><ellipse cx="398" cy="327" rx="3.5" ry="10" fill="#1E1A17"/>
-            <ellipse cx="372" cy="358" rx="28" ry="20" fill="#E0E0E0"/>
-            <path d="M364 348h16l-8 9z" fill="#E7747B"/>
-            <path d="M372 357q-6 9-13 4M372 357q6 9 13 4" fill="none" stroke="#1E1A17" stroke-width="2.5" stroke-linecap="round"/>
-            <path d="M338 356l-34-6M338 364l-32 6M406 356l34-6M406 364l32 6" stroke="#E0E0E0" stroke-width="2.2" stroke-linecap="round"/>
-          </g>
-        </svg>
-        <div class="float-card float-card--rating" aria-hidden="true"><b>4,8 ★</b>222 opiniones<br>en Google</div>
-        <div class="float-card float-card--wa" aria-hidden="true"><span class="ico"><svg><use href="#i-cal"/></svg></span><span>Pide cita online, <strong>también cuando estamos cerradas</strong></span></div>
       </div>
     </div>
-    <a class="hero__scroll" href="#un-dia"><span class="raton" aria-hidden="true"></span>Desliza y acompáñanos un día en Viñas</a>
+    <ul class="ventajas wrap" aria-label="Ventajas">
+      <li><span class="v-ico"><svg aria-hidden="true"><use href="#i-cal"/></svg></span><p><b>Cita online</b> a cualquier hora</p></li>
+      <li><span class="v-ico"><svg aria-hidden="true"><use href="#i-campana"/></svg></span><p><b>Te avisamos</b> de vacunas y revisiones</p></li>
+      <li><span class="v-ico"><svg aria-hidden="true"><use href="#i-euro"/></svg></span><p><b>Precio claro</b> antes de cualquier tratamiento</p></li>
+    </ul>
   </section>
 
-  <!-- ============ UN DÍA EN VIÑAS (capítulos que mueven la escena 3D) ============ -->
-  <section class="capitulos" id="un-dia" aria-label="Un día en Viñas">
-    <div class="capitulo" data-cap="1">
-      <div class="wrap">
-        <article class="cap-card reveal">
-          <span class="cap-num">01 · Consulta</span>
-          <h2>Primero, escuchamos.</h2>
-          <p>Exploramos a tu mascota con calma y te explicamos lo que vemos con palabras normales. Y si no necesita nada, te lo decimos.</p>
-          <a class="btn btn--primary btn--sm js-cita" data-motivo="Consulta / revisión" href="#cita">Pedir consulta</a>
-        </article>
-      </div>
-    </div>
-    <div class="capitulo" data-cap="2">
-      <div class="wrap">
-        <article class="cap-card reveal">
-          <span class="cap-num">02 · Vacunas y microchip</span>
-          <h2>Protegido todo el año.</h2>
-          <p>Te decimos qué vacunas y desparasitaciones le tocan según su edad y su vida, sin extras que no hacen falta. Y le ponemos y registramos el microchip.</p>
-          <a class="btn btn--primary btn--sm js-cita" data-motivo="Vacunas o microchip" href="#cita">Pedir cita de vacunas</a>
-        </article>
-      </div>
-    </div>
-    <div class="capitulo" data-cap="3">
-      <div class="wrap">
-        <article class="cap-card reveal">
-          <span class="cap-num">03 · Peluquería canina</span>
-          <h2>Guapo y sin estrés.</h2>
-          <p>Baño, corte y uñas con Alba, a su ritmo. Sale limpio, cómodo y contento, y tú lo recoges a dos calles de casa.</p>
-          <a class="btn btn--primary btn--sm js-cita" data-motivo="Peluquería canina" href="#cita">Reservar peluquería</a>
-        </article>
-      </div>
-    </div>
-    <div class="capitulo" data-cap="4">
-      <div class="wrap">
-        <article class="cap-card reveal">
-          <span class="cap-num">04 · De vuelta a casa</span>
-          <h2>Y siempre que nos necesites, aquí.</h2>
-          <p>En Carrer de Pitàgores, en tu barrio de Terrassa. Pide cita online cuando quieras, también cuando estamos cerradas.</p>
-          <div class="cap-ctas">
-            <a class="btn btn--primary btn--sm js-cita" href="#cita">Pide cita</a>
-            <a class="btn btn--ghost btn--sm" href="tel:+34937804266">Llamar</a>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-  </div>
-
-  <!-- ============ SERVICIOS ============ -->
-  <!-- EDITAR: confirmar con la clínica la lista de servicios y poner "Desde X €" en cada .servicio__precio -->
-  <section class="sec sec--arena" id="servicios">
+  <!-- ============ SERVICIOS (mosaico) ============ -->
+  <section class="sec" id="servicios">
     <div class="wrap">
       <div class="sec__head reveal">
         <span class="kicker">Servicios</span>
-        <h2>Todo lo que necesita tu mascota, en un mismo sitio</h2>
-        <p>Perros y gatos, desde la primera vacuna hasta la revisión de mayores: medicina preventiva, análisis, cirugía, traumatología y peluquería canina.</p>
+        <h2>Todo lo que necesita, <span class="suave">en un solo sitio.</span></h2>
       </div>
-      <div class="servicios">
-        <article class="servicio reveal">
-          <div class="servicio__ico"><svg><use href="#i-steto"/></svg></div>
-          <h3>Consulta y revisiones</h3>
-          <p>Medicina general y preventiva: exploración completa y diagnóstico explicado con calma, para que sepas qué tiene y qué opciones hay.</p>
-          <p class="servicio__precio">Pregunta el precio sin compromiso</p>
-        </article>
-        <article class="servicio reveal">
-          <div class="servicio__ico"><svg><use href="#i-jeringa"/></svg></div>
-          <h3>Vacunas y microchip</h3>
-          <p>Calendario de vacunas para cachorros, gatitos y adultos, identificación con microchip y pasaporte.</p>
-          <p class="servicio__precio">Pregunta el precio sin compromiso</p>
-        </article>
-        <article class="servicio reveal">
-          <div class="servicio__ico"><svg><use href="#i-pastilla"/></svg></div>
-          <h3>Desparasitación</h3>
-          <p>Protección interna y externa contra pulgas, garrapatas y parásitos, adaptada a su edad y peso.</p>
-          <p class="servicio__precio">Pregunta el precio sin compromiso</p>
-        </article>
-        <article class="servicio reveal">
-          <div class="servicio__ico"><svg><use href="#i-cruz"/></svg></div>
-          <h3>Esterilización, cirugía y ginecología</h3>
-          <p>Te explicamos la operación paso a paso antes, y te acompañamos durante la recuperación. También revisiones ginecológicas.</p>
-          <p class="servicio__precio">Pregunta el precio sin compromiso</p>
-        </article>
-        <article class="servicio reveal">
-          <div class="servicio__ico"><svg><use href="#i-probeta"/></svg></div>
-          <h3>Análisis y diagnóstico</h3>
-          <p>Analíticas y pruebas con equipos propios para saber qué le pasa a tu mascota y tratarla a tiempo.</p>
-          <p class="servicio__precio">Pregunta el precio sin compromiso</p>
-        </article>
-        <article class="servicio reveal">
-          <div class="servicio__ico"><svg><use href="#i-hueso"/></svg></div>
-          <h3>Traumatología y ortopedia</h3>
-          <p>Cojeras, golpes, fracturas y problemas de articulaciones, con un plan claro para que vuelva a moverse bien.</p>
-          <p class="servicio__precio">Pregunta el precio sin compromiso</p>
-        </article>
-        <article class="servicio reveal">
-          <div class="servicio__ico"><svg><use href="#i-gota"/></svg></div>
-          <h3>Fluidoterapia</h3>
-          <p>Sueros para rehidratarlo y ayudarle a recuperarse cuando vomita, tiene diarrea, no come o está débil.</p>
-          <p class="servicio__precio">Pregunta el precio sin compromiso</p>
-        </article>
-        <article class="servicio reveal">
-          <div class="servicio__ico"><svg><use href="#i-corazon"/></svg></div>
-          <h3>Acompañamiento al final de la vida</h3>
-          <p>Cuando llega el momento, te ayudamos a decidir y le despedimos con respeto, sin dolor y sin prisas.</p>
-          <p class="servicio__precio">Llámanos y lo hablamos</p>
-        </article>
-        <article class="servicio servicio--destacado reveal">
-          <div class="servicio__ico"><svg><use href="#i-tijeras"/></svg></div>
-          <h3>Peluquería canina</h3>
-          <p>Baño, corte y arreglo con Alba, que además es nuestra enfermera: tu perro, en manos que conoce y sin miedo.</p>
-          <p class="servicio__precio">Pide hora para la peluquería</p>
-        </article>
+      <div class="bento">
+        <a class="bento__t bento__t--grande foto reveal js-cita" data-motivo="Consulta / revisión" href="#cita">
+          <img src="https://images.unsplash.com/photo-1662973554490-93de9a077b75?w=1100&q=80&auto=format&fit=crop" width="1100" height="900" alt="" loading="lazy">
+          <span class="bento__txt"><b>Consulta y revisiones</b><small>Exploración completa y diagnóstico explicado con calma.</small></span>
+          <span class="bento__ir" aria-hidden="true"><svg><use href="#i-flecha"/></svg></span>
+        </a>
+        <a class="bento__t foto reveal js-cita" data-motivo="Vacunas o microchip" href="#cita">
+          <img src="https://images.unsplash.com/photo-1658337921250-10578c1372fa?w=700&q=80&auto=format&fit=crop" width="700" height="700" alt="" loading="lazy">
+          <span class="bento__txt"><b>Vacunas y microchip</b></span>
+          <span class="bento__ir" aria-hidden="true"><svg><use href="#i-flecha"/></svg></span>
+        </a>
+        <a class="bento__t bento__t--coral reveal js-cita" data-motivo="Análisis o pruebas" href="#cita">
+          <svg class="bento__ico" aria-hidden="true"><use href="#i-probeta"/></svg>
+          <span class="bento__txt"><b>Análisis y diagnóstico</b><small>Para saber qué le pasa y tratarlo a tiempo.</small></span>
+          <span class="bento__ir" aria-hidden="true"><svg><use href="#i-flecha"/></svg></span>
+        </a>
+        <a class="bento__t foto reveal js-cita" data-motivo="Consulta / revisión" href="#cita">
+          <img src="https://images.unsplash.com/photo-1596854307943-279e29c90c14?w=700&q=80&auto=format&fit=crop" width="700" height="700" alt="" loading="lazy">
+          <span class="bento__txt"><b>Gatos, sin estrés</b></span>
+          <span class="bento__ir" aria-hidden="true"><svg><use href="#i-flecha"/></svg></span>
+        </a>
+        <a class="bento__t bento__t--menta reveal js-cita" data-motivo="Esterilización / cirugía" href="#cita">
+          <svg class="bento__ico" aria-hidden="true"><use href="#i-cruz"/></svg>
+          <span class="bento__txt"><b>Cirugía y esterilización</b><small>Te explicamos todo antes y te acompañamos después.</small></span>
+          <span class="bento__ir" aria-hidden="true"><svg><use href="#i-flecha"/></svg></span>
+        </a>
+        <a class="bento__t bento__t--ancho foto reveal js-cita" data-motivo="Peluquería canina" href="#cita">
+          <img src="https://images.unsplash.com/photo-1591946614720-90a587da4a36?w=1100&q=80&auto=format&fit=crop" width="1100" height="600" alt="" loading="lazy">
+          <span class="bento__txt"><b>Peluquería canina</b><small>Baño, corte y uñas, a su ritmo.</small></span>
+          <span class="bento__ir" aria-hidden="true"><svg><use href="#i-flecha"/></svg></span>
+        </a>
       </div>
 
-      <!-- EDITAR: lista sacada de la ficha de la clínica en Pets & Vets (dic 2026). Confirmar con la clínica antes de dar la web por buena. -->
-      <div class="seguros reveal" id="seguros">
-        <div class="seguros__txt">
-          <div class="servicio__ico"><svg><use href="#i-escudo"/></svg></div>
-          <div>
-            <h3>¿Tu mascota tiene seguro?</h3>
-            <p>Trabajamos con las principales aseguradoras de mascotas. Si la tuya no aparece, pregúntanos.</p>
-          </div>
+      <!-- EDITAR: aseguradoras de su ficha de Pets & Vets (dic 2026). Confirmar con la clínica. -->
+      <div class="aseg reveal" id="seguros">
+        <div class="aseg__cab">
+          <span class="aseg__ico"><svg aria-hidden="true"><use href="#i-escudo"/></svg></span>
+          <p class="aseg__num"><b>13</b><span>aseguradoras<br>de mascotas</span></p>
+          <p class="aseg__txt">¿Tu perro o gato tiene seguro? Trabajamos con estas compañías. Si la tuya no está, pregúntanos.</p>
         </div>
-        <ul class="seguros__lista" aria-label="Aseguradoras con las que trabajamos">
-          <li>SantéVet</li><li>Petplan</li><li>Barkibu</li><li>Aon</li><li>Atlantis</li><li>Seguro Mascotas BBVA</li><li>Caja de Ingenieros</li><li>Cofidis</li><li>Fiatc</li><li>Kalibo</li><li>Miwuki</li><li>Mussap</li><li>RACC</li><li>Segurvet</li>
-        </ul>
+        <ul class="aseg__lista" aria-label="Aseguradoras con las que trabajamos"><li>SantéVet</li><li>Petplan</li><li>Aon</li><li>Atlantis</li><li>Seguro Mascotas BBVA</li><li>Caja de Ingenieros</li><li>Cofidis</li><li>Fiatc</li><li>Kalibo</li><li>Miwuki</li><li>Mussap</li><li>RACC</li><li>Segurvet</li></ul>
       </div>
     </div>
   </section>
 
-  <!-- ============ POR QUÉ ============ -->
-  <div class="cinta" aria-hidden="true"><div class="cinta__pista">Honestas <i>✦</i> Cercanas <i>✦</i> Precio justo <i>✦</i> Perros y gatos <i>✦</i> Terrassa <i>✦</i> Honestas <i>✦</i> Cercanas <i>✦</i> Precio justo <i>✦</i> Perros y gatos <i>✦</i> Terrassa <i>✦</i></div></div>
-
-  <section class="sec sec--verde" id="porque">
+  <!-- ============ PRIMERA VISITA ============ -->
+  <section class="sec visita" id="visita">
     <div class="wrap">
       <div class="sec__head reveal">
-        <span class="kicker">Por qué Viñas</span>
-        <h2>Lo que dicen de nosotras quienes ya vienen</h2>
-        <p>No lo decimos nosotras: son tres cosas que se repiten una y otra vez en nuestras opiniones de Google.</p>
+        <span class="kicker">Tu primera visita</span>
+        <h2>Cuatro pasos, <span class="suave">y en cada uno sabes qué toca.</span></h2>
       </div>
-      <div class="porque">
-        <div class="porque__item reveal">
-          <span class="num">01</span>
-          <h3>Honestidad</h3>
-          <p>Te decimos lo que tiene tu mascota y lo que de verdad necesita. Ni más, ni menos.</p>
-          <blockquote>“Por la honestidad y la claridad con la que habla Susana, aunque el tema fuera delicado.”</blockquote>
-        </div>
-        <div class="porque__item reveal">
-          <span class="num">02</span>
-          <h3>Trato cercano</h3>
-          <p>Somos un equipo pequeño: conocemos a tu perro o gato por su nombre y su historial.</p>
-          <blockquote>“Se nota que hacen su trabajo por vocación y pasión por los animales.”</blockquote>
-        </div>
-        <div class="porque__item reveal">
-          <span class="num">03</span>
-          <h3>Precio justo</h3>
-          <p>Calidad de clínica, con precios de barrio y sin sorpresas en la factura.</p>
-          <blockquote>“Calidad y precio van unidos.”</blockquote>
-        </div>
-      </div>
+      <ol class="pasos">
+        <li class="paso reveal"><span class="paso__n">01</span><h3>Pides cita</h3><p>Por la web, por WhatsApp o por teléfono. Te confirmamos la hora.</p></li>
+        <li class="paso reveal"><span class="paso__n">02</span><h3>Le conocemos</h3><p>Exploración completa y preguntas sobre su día a día. Sin prisas.</p></li>
+        <li class="paso reveal"><span class="paso__n">03</span><h3>Te lo explicamos</h3><p>Qué tiene, qué opciones hay y cuánto cuesta cada una, antes de empezar.</p></li>
+        <li class="paso reveal"><span class="paso__n">04</span><h3>Te avisamos</h3><p>Cuando le toque la vacuna o la revisión, te llega un mensaje.</p></li>
+      </ol>
     </div>
   </section>
 
-  <!-- ============ PLAN VIÑAS ============ -->
-  <!-- EDITAR: precios y contenido del plan pendientes de confirmar con la clínica -->
-  <section class="sec" id="plan">
+  <!-- ============ TIENDA ============ -->
+  <!-- EDITAR: categorías y marcas que vende la clínica. Sin venta online: se pregunta y se recoge en la clínica. -->
+  <section class="sec tienda" id="tienda">
     <div class="wrap">
-      <div class="sec__head reveal">
-        <span class="kicker">Próximamente</span>
-        <h2>Plan Viñas: su salud, por una cuota al mes</h2>
-        <p>Vacunas, desparasitaciones y revisiones incluidas, y te avisamos por WhatsApp cuando le toque cada cosa. Tú solo tienes que traerlo.</p>
+      <div class="tienda__head reveal">
+        <div>
+          <span class="kicker">Tienda en la clínica</span>
+          <h2>Lo que le recomendamos, <span class="suave">aquí mismo.</span></h2>
+        </div>
+        <p>Te asesoramos en el mostrador según su edad, su peso y su salud. Pídelo por WhatsApp y te lo dejamos preparado.</p>
       </div>
-      <div class="planes">
-        <article class="plan plan--top reveal">
-          <span class="plan__badge">El más pedido</span>
-          <h3>Plan Perro</h3>
-          <p class="plan__precio">14,90 € <small>/ mes</small></p>
-          <ul>
-            <li><svg><use href="#i-check"/></svg>Vacunas anuales</li>
-            <li><svg><use href="#i-check"/></svg>4 desparasitaciones internas al año</li>
-            <li><svg><use href="#i-check"/></svg>2 revisiones completas</li>
-            <li><svg><use href="#i-check"/></svg>10 % de descuento en peluquería y cirugía programada</li>
-            <li><svg><use href="#i-check"/></svg>Recordatorios por WhatsApp</li>
-          </ul>
-          <a class="btn btn--primary js-cita" data-motivo="Información Plan Viñas" href="#cita">Quiero apuntarme</a>
-        </article>
-        <article class="plan reveal">
-          <h3>Plan Gato</h3>
-          <p class="plan__precio">11,90 € <small>/ mes</small></p>
-          <ul>
-            <li><svg><use href="#i-check"/></svg>Vacuna anual</li>
-            <li><svg><use href="#i-check"/></svg>Desparasitaciones internas</li>
-            <li><svg><use href="#i-check"/></svg>2 revisiones completas</li>
-            <li><svg><use href="#i-check"/></svg>10 % de descuento en cirugía programada</li>
-            <li><svg><use href="#i-check"/></svg>Recordatorios por WhatsApp</li>
-          </ul>
-          <a class="btn btn--ghost js-cita" data-motivo="Información Plan Viñas" href="#cita">Quiero apuntarme</a>
-        </article>
+      <div class="productos">
+        <article class="prod reveal"><div class="prod__foto foto" style="--foto-bg:#F4C98A"><img src="https://images.unsplash.com/photo-1589924691995-400dc9ecc119?w=700&q=80&auto=format&fit=crop" width="700" height="700" alt="Un comedero con pienso" loading="lazy"></div><h3>Alimentación</h3><p>Pienso y latas, también dietas veterinarias.</p></article>
+        <article class="prod reveal"><div class="prod__foto foto" style="--foto-bg:#F8D9DF"><img src="https://images.unsplash.com/photo-1568640347023-a616a30bc3bd?w=700&q=80&auto=format&fit=crop" width="700" height="700" alt="Premios con forma de hueso sobre fondo rosa" loading="lazy"></div><h3>Premios y snacks</h3><p>Para premiar sin pasarse con las calorías.</p></article>
+        <article class="prod reveal"><div class="prod__foto foto" style="--foto-bg:#9FD8D6"><img src="https://images.unsplash.com/photo-1535294435445-d7249524ef2e?w=700&q=80&auto=format&fit=crop" width="700" height="700" alt="Un juguete de goma rojo con forma de hueso" loading="lazy"></div><h3>Juguetes</h3><p>Resistentes, para morder y para pensar.</p></article>
+        <article class="prod reveal"><div class="prod__foto foto" style="--foto-bg:#F6D35B"><img src="https://images.unsplash.com/photo-1583511655826-05700d52f4d9?w=700&q=80&auto=format&fit=crop" width="700" height="700" alt="Un perro pequeño con ropa de abrigo" loading="lazy"></div><h3>Antiparasitarios y accesorios</h3><p>Pipetas, collares, correas y ropa de abrigo.</p></article>
       </div>
-      <p class="nota">Plan en preparación: precios y condiciones definitivos, pendientes de publicar. Apúntate y te avisamos en cuanto esté disponible.</p>
-    </div>
-  </section>
-
-  <!-- ============ EQUIPO ============ -->
-  <!-- EDITAR: sustituir las iniciales por fotos reales (assets/imagenes/equipo/susana.jpg y alba.jpg) -->
-  <section class="sec sec--arena" id="equipo">
-    <div class="wrap">
-      <div class="sec__head reveal">
-        <span class="kicker">El equipo</span>
-        <h2>Las personas que cuidarán de tu mascota</h2>
-      </div>
-      <div class="equipo">
-        <article class="persona reveal">
-          <div class="persona__foto"><span class="persona__inicial" aria-hidden="true">S</span><span class="persona__pend">Foto próximamente</span></div>
-          <h3>Susana</h3>
-          <p>Veterinaria. Cercana, clara y muy profesional: te explica cada diagnóstico sin prisas.</p>
-        </article>
-        <article class="persona reveal">
-          <div class="persona__foto"><span class="persona__inicial" aria-hidden="true">A</span><span class="persona__pend">Foto próximamente</span></div>
-          <h3>Alba</h3>
-          <p>Enfermera y peluquera canina. Cariño, paciencia y manos que tu perro ya conoce.</p>
-        </article>
-      </div>
+      <a class="btn btn--dark tienda__cta js-cita" data-motivo="Otro" href="#cita"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pídelo y te lo preparamos</a>
     </div>
   </section>
 
   <!-- ============ OPINIONES ============ -->
-  <!-- EDITAR: nota y número de opiniones (Google Maps, 14/12/2026: 4,8 con 222). Si cambian, cambia data-nota, el texto y el ancho de .nota__estrellas-on (nota ÷ 5). -->
-  <section class="sec opi" id="opiniones">
-    <div class="wrap opi__grid">
-      <div class="opi__lado reveal">
+  <!-- EDITAR: nota y número de opiniones (Google Maps, 14/12/2026: 4,8 con 222). Si cambian, cambia data-nota, los textos y el ancho de .nota__estrellas-on (nota ÷ 5). -->
+  <section class="sec opis-sec" id="opiniones">
+    <div class="wrap opiniones">
+      <div class="reveal">
         <span class="kicker">Opiniones</span>
-        <h2>Lo que dicen las familias <em class="acento">de Terrassa</em>.</h2>
+        <h2 class="opis-h2">Lo que dicen <span class="suave">en Google.</span></h2>
         <div class="nota" role="group" aria-label="Valoración en Google: 4,8 de 5, con 222 opiniones">
-          <div class="nota__top" aria-hidden="true">
-            <span class="nota__g">G</span>
-            <span>Opiniones en Google</span>
-            <span class="nota__puntos">···</span>
-          </div>
+          <div class="nota__top" aria-hidden="true"><span class="nota__g">G</span><span>Opiniones en Google</span><span class="nota__puntos">···</span></div>
           <p class="nota__num" aria-hidden="true"><b class="js-nota" data-nota="4.8">4,8</b><span>/5</span></p>
           <span class="nota__estrellas" aria-hidden="true">
             <span class="nota__estrellas-off"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
@@ -420,143 +221,90 @@
           </span>
           <p class="nota__total" aria-hidden="true"><strong>222 opiniones</strong> en Google</p>
           <p class="nota__temas-tit">Lo que más repiten</p>
-          <ul class="nota__temas">
-            <li>El precio</li>
-            <li>La sinceridad</li>
-            <li>La vocación</li>
-          </ul>
+          <ul class="chips"><li>El precio</li><li>La sinceridad</li><li>La vocación</li></ul>
           <a class="btn btn--ghost btn--sm" href="https://www.google.com/maps/search/?api=1&amp;query=Cl%C3%ADnica%20Veterinaria%20Vi%C3%B1as%20Terrassa" target="_blank" rel="noopener">Leer las 222 en Google<span class="visually-hidden"> (se abre en una pestaña nueva)</span></a>
         </div>
       </div>
-      <div class="opiniones">
-        <blockquote class="opinion reveal">
-          <div class="opinion__top">
-            <span class="stars" role="img" aria-label="5 estrellas"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
-            <span class="opinion__tag">Consulta</span>
-          </div>
-          <p>“Muy contentos con el trato a nuestra mini. Susana, la veterinaria, es cercana y muy profesional. Calidad y precio van unidos. Gracias por cuidar a mis mascotas durante tantos años.”</p>
-          <footer><span class="nota__g" aria-hidden="true">G</span>Opinión en Google</footer>
-        </blockquote>
-        <blockquote class="opinion reveal">
-          <div class="opinion__top">
-            <span class="stars" role="img" aria-label="5 estrellas"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
-            <span class="opinion__tag">Visitas y peluquería</span>
-          </div>
-          <p>“Hace más de un año que llevo a mi perrito Leo a sus visitas y a la pelu. Susana y Alba son unas increíbles profesionales y se nota que hacen su trabajo por vocación.”</p>
-          <footer><span class="nota__g" aria-hidden="true">G</span>Opinión en Google</footer>
-        </blockquote>
-        <blockquote class="opinion reveal">
-          <div class="opinion__top">
-            <span class="stars" role="img" aria-label="5 estrellas"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
-            <span class="opinion__tag">Peluquería</span>
-          </div>
-          <p>“Recomiendo muchísimo a Alba para la peluquería: salen siempre guapísimos y el perro sale encantado, sin nada de miedo.”</p>
-          <footer><span class="nota__g" aria-hidden="true">G</span>Opinión en Google</footer>
-        </blockquote>
+      <div class="opis">
+        <blockquote class="opi reveal"><div class="opi__top"><span class="stars" role="img" aria-label="5 estrellas"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><span class="opi__tag">Consulta</span></div><p>“Muy contentos con el trato a nuestra mini. Susana, la veterinaria, es cercana y muy profesional. Calidad y precio van unidos. Gracias por cuidar a mis mascotas durante tantos años.”</p><footer><span class="nota__g" aria-hidden="true">G</span>Opinión en Google</footer></blockquote>
+        <blockquote class="opi reveal"><div class="opi__top"><span class="stars" role="img" aria-label="5 estrellas"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><span class="opi__tag">Visitas y peluquería</span></div><p>“Hace más de un año que llevo a mi perrito Leo a sus visitas y a la pelu. Susana y Alba son unas increíbles profesionales y se nota que hacen su trabajo por vocación.”</p><footer><span class="nota__g" aria-hidden="true">G</span>Opinión en Google</footer></blockquote>
+        <blockquote class="opi reveal"><div class="opi__top"><span class="stars" role="img" aria-label="5 estrellas"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><span class="opi__tag">Gatos</span></div><p>“Atenta, amable y muy afectuosa con él… si hay algún lugar donde se nota la vocación y la pasión, es aquí.”</p><footer><span class="nota__g" aria-hidden="true">G</span>Opinión en Google (traducida del catalán)</footer></blockquote>
       </div>
     </div>
   </section>
 
-  <!-- ============ URGENCIAS ============ -->
-  <!-- EDITAR: nombre, dirección y teléfono del hospital 24 h que recomienda la clínica -->
-  <section class="sec sec--arena" id="urgencias">
+  <!-- ============ DUDAS ============ -->
+  <section class="sec" id="dudas">
     <div class="wrap">
-      <div class="urg reveal">
-        <div>
-          <span class="kicker">Urgencias</span>
-          <h2>¿Es una urgencia y estamos cerradas?</h2>
-          <p style="margin-top:1rem;color:var(--gris)">Los martes, fines de semana y por la noche no estamos en la clínica. Si tu mascota no respira bien, ha tenido un golpe fuerte, sangra mucho o ha comido algo tóxico, no esperes.</p>
-        </div>
-        <ol class="urg__pasos">
-          <li><span><strong>Acude a un hospital veterinario de urgencias 24 h.</strong> <span class="pendiente">[Hospital recomendado: pendiente de confirmar con la clínica]</span></span></li>
-          <li><span><strong>Si no es grave</strong>, pide cita online o escríbenos y te atendemos en cuanto abramos.</span></li>
-          <li><span><strong>Después de la urgencia</strong>, tráenos el informe y hacemos el seguimiento aquí, con su historial.</span></li>
-        </ol>
+      <div class="sec__head sec__head--centro reveal">
+        <span class="kicker">Dudas</span>
+        <h2>Lo que más <span class="suave">nos preguntan.</span></h2>
+      </div>
+      <div class="faq reveal">
+        <details><summary>¿Hace falta pedir cita?</summary><p>Mejor con cita: así te atendemos sin esperas. Pídela aquí, a cualquier hora, o llama al <a href="tel:+34937804266">937 80 42 66</a>.</p></details>
+        <details><summary>¿Cuánto cuesta una consulta?</summary><p>Te decimos el precio antes de empezar, y el de cada prueba o tratamiento antes de hacerlo. Sin sorpresas en la factura.</p></details>
+        <!-- EDITAR: horario confirmado con la clínica -->
+        <details><summary>¿Qué horario tenéis?</summary><p>Lunes, miércoles, jueves y viernes, de 10:00 a 13:30 y de 16:30 a 20:00. Martes, sábados y domingos, cerrado.</p></details>
+        <details><summary>¿Atendéis gatos?</summary><p>Sí, perros y gatos, con calma y a su ritmo.</p></details>
+        <details><summary>¿Trabajáis con mi seguro?</summary><p>Trabajamos con SantéVet, Petplan, Aon, Atlantis, Seguro Mascotas BBVA, Caja de Ingenieros, Cofidis, Fiatc, Kalibo, Miwuki, Mussap, RACC y Segurvet. Si la tuya no está, pregúntanos.</p></details>
+        <details><summary>¿Y si es una urgencia y estáis cerradas?</summary><p>Ve a un hospital veterinario 24 h y después tráenos el informe: hacemos el seguimiento aquí.</p></details>
       </div>
     </div>
   </section>
 
-  <!-- ============ CITA / CONTACTO ============ -->
-  <section class="sec sec--verde" id="cita">
+  <!-- ============ DÓNDE ESTAMOS ============ -->
+  <section class="sec donde-sec" id="donde">
+    <div class="wrap">
+      <div class="donde">
+        <div class="donde__txt reveal">
+          <span class="kicker">Dónde estamos</span>
+          <h2>Carrer de Pitàgores, 82<span class="punto">.</span></h2>
+          <p class="donde__lead">08224 Terrassa (Barcelona)</p>
+          <ul class="donde__datos">
+            <li><span class="v-ico"><svg aria-hidden="true"><use href="#i-reloj"/></svg></span><p><b>Lunes, miércoles, jueves y viernes</b>10:00–13:30 · 16:30–20:00</p></li>
+            <li><span class="v-ico"><svg aria-hidden="true"><use href="#i-cal"/></svg></span><p><b>Martes, sábado y domingo</b>Cerrado. Puedes pedir cita online igualmente.</p></li>
+          </ul>
+          <div class="donde__ctas">
+            <a class="btn btn--primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=Cl%C3%ADnica%20Veterinaria%20Vi%C3%B1as%20Terrassa" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Cómo llegar<span class="visually-hidden"> (se abre en una pestaña nueva)</span></a>
+            <a class="btn btn--claro" href="tel:+34937804266"><svg aria-hidden="true"><use href="#i-phone"/></svg>937 80 42 66</a>
+          </div>
+        </div>
+        <div class="mapa donde__mapa reveal" id="mapa">
+          <div><span class="donde__pin" aria-hidden="true"><svg><use href="#i-pin"/></svg></span><p><b>Clínica Veterinaria Viñas</b><br>El mapa es de Google y usa cookies de terceros. Solo lo cargamos si nos das permiso.</p><button class="btn btn--dark btn--sm" type="button" id="cargar-mapa"><svg aria-hidden="true"><use href="#i-pin"/></svg>Mostrar mapa</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CITA ============ -->
+  <section class="sec cita-sec" id="cita">
     <div class="wrap">
       <div class="sec__head reveal">
         <span class="kicker">Pide cita</span>
-        <h2>Pide cita en un minuto, también fuera de horario</h2>
-        <p>Déjanos tus datos y el motivo. Te confirmamos la hora en cuanto abramos.</p>
+        <h2>En un minuto, <span class="suave">también fuera de horario.</span></h2>
       </div>
       <div class="cita">
         <form class="form reveal" id="form-cita" novalidate>
           <div class="form__row">
-            <div class="campo">
-              <label for="f-nombre">Tu nombre</label>
-              <input id="f-nombre" name="nombre" autocomplete="name" required minlength="2" maxlength="80">
-              <span class="error" aria-live="polite"></span>
-            </div>
-            <div class="campo">
-              <label for="f-tel">Teléfono</label>
-              <input id="f-tel" name="telefono" type="tel" autocomplete="tel" inputmode="tel" required pattern="(\+34|0034)? ?[6789]( ?[0-9]){8}">
-              <span class="error" aria-live="polite"></span>
-            </div>
+            <div class="campo"><label for="f-nombre">Tu nombre</label><input id="f-nombre" name="nombre" autocomplete="name" required minlength="2" maxlength="80"><span class="error" aria-live="polite"></span></div>
+            <div class="campo"><label for="f-tel">Teléfono</label><input id="f-tel" name="telefono" type="tel" autocomplete="tel" inputmode="tel" required pattern="(\+34|0034)? ?[6789]( ?[0-9]){8}"><span class="error" aria-live="polite"></span></div>
           </div>
           <div class="form__row">
-            <div class="campo">
-              <label for="f-mascota">Nombre de tu mascota</label>
-              <input id="f-mascota" name="mascota" required maxlength="60">
-              <span class="error" aria-live="polite"></span>
-            </div>
-            <div class="campo">
-              <label for="f-especie">Es un…</label>
-              <select id="f-especie" name="especie" required>
-                <option value="">Elige una opción</option>
-                <option>Perro</option><option>Gato</option><option>Otro</option>
-              </select>
-              <span class="error" aria-live="polite"></span>
-            </div>
+            <div class="campo"><label for="f-mascota">Nombre de tu mascota</label><input id="f-mascota" name="mascota" required maxlength="60"><span class="error" aria-live="polite"></span></div>
+            <div class="campo"><label for="f-especie">Es un…</label><select id="f-especie" name="especie" required><option value="">Elige una opción</option><option>Perro</option><option>Gato</option><option>Otro</option></select><span class="error" aria-live="polite"></span></div>
           </div>
           <div class="form__row">
-            <div class="campo">
-              <label for="f-motivo">Motivo</label>
-              <select id="f-motivo" name="motivo" required>
-                <option value="">Elige una opción</option>
-                <option>Consulta / revisión</option>
-                <option>Vacunas o microchip</option>
-                <option>Desparasitación</option>
-                <option>Análisis o pruebas</option>
-                <option>Cojera, golpe o traumatología</option>
-                <option>Esterilización / cirugía</option>
-                <option>Peluquería canina</option>
-                <option>Información Plan Viñas</option>
-                <option>Otro</option>
-              </select>
-              <span class="error" aria-live="polite"></span>
-            </div>
-            <div class="campo">
-              <label for="f-franja">¿Cuándo te va mejor?</label>
-              <select id="f-franja" name="franja">
-                <option>Me da igual</option>
-                <option>Por la mañana (10:00–13:30)</option>
-                <option>Por la tarde (16:30–20:00)</option>
-              </select>
-              <span class="error"></span>
-            </div>
+            <div class="campo"><label for="f-motivo">Motivo</label><select id="f-motivo" name="motivo" required><option value="">Elige una opción</option><option>Consulta / revisión</option><option>Vacunas o microchip</option><option>Análisis o pruebas</option><option>Esterilización / cirugía</option><option>Peluquería canina</option><option>Otro</option></select><span class="error" aria-live="polite"></span></div>
+            <div class="campo"><label for="f-franja">¿Cuándo te va mejor?</label><select id="f-franja" name="franja"><option>Me da igual</option><option>Por la mañana (10:00–13:30)</option><option>Por la tarde (16:30–20:00)</option></select><span class="error"></span></div>
           </div>
-          <div class="campo">
-            <label for="f-msg">Cuéntanos algo más <span style="font-weight:400">(opcional)</span></label>
-            <textarea id="f-msg" name="mensaje" maxlength="800"></textarea>
-            <span class="error"></span>
-          </div>
-          <!-- antispam: campo trampa invisible -->
+          <div class="campo"><label for="f-msg">Cuéntanos algo más <span style="font-weight:400">(opcional)</span></label><textarea id="f-msg" name="mensaje" maxlength="800"></textarea><span class="error"></span></div>
           <div class="hp" aria-hidden="true"><label for="f-web">No rellenar</label><input id="f-web" name="web" tabindex="-1" autocomplete="off"></div>
-          <div class="campo">
-            <label class="check"><input type="checkbox" name="privacidad" required> <span>He leído y acepto la <a href="legal/privacidad.html">política de privacidad</a>.</span></label>
-            <span class="error" aria-live="polite"></span>
-          </div>
-          <button class="btn btn--primary" type="submit"><svg><use href="#i-cal"/></svg>Pedir cita</button>
+          <div class="campo"><label class="check"><input type="checkbox" name="privacidad" required> <span>He leído y acepto la <a href="legal/privacidad.html">política de privacidad</a>.</span></label><span class="error" aria-live="polite"></span></div>
+          <button class="btn btn--primary" type="submit"><svg aria-hidden="true"><use href="#i-cal"/></svg>Pedir cita</button>
           <p class="form__msg" role="status"></p>
         </form>
-
         <div class="info reveal">
-          <div class="info__card">
+          <div class="info__card tarjeta">
             <h3>Horario</h3>
             <table class="horario" id="horario">
               <tr data-d="1"><td>Lunes</td><td>10:00–13:30 · 16:30–20:00</td></tr>
@@ -568,18 +316,10 @@
               <tr data-d="0"><td>Domingo</td><td>Cerrado</td></tr>
             </table>
           </div>
-          <div class="info__card">
+          <div class="info__card tarjeta tarjeta--oscura">
             <h3>Dónde estamos</h3>
             <p>Carrer de Pitàgores, 82<br>08224 Terrassa (Barcelona)</p>
-            <p style="margin-top:.4rem;color:var(--gris);font-size:.95rem">Buen acceso en coche desde la B-40.</p>
-            <p style="margin-top:.6rem"><a href="tel:+34937804266">937 80 42 66</a></p>
-            <p style="margin-top:.6rem"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Cl%C3%ADnica%20Veterinaria%20Vi%C3%B1as%20Terrassa" target="_blank" rel="noopener">Cómo llegar<span class="visually-hidden"> (se abre en una pestaña nueva)</span></a></p>
-          </div>
-          <div class="mapa" id="mapa">
-            <div>
-              <p>El mapa es de Google y usa cookies de terceros. Solo lo cargamos si nos das permiso.</p>
-              <button class="btn btn--light btn--sm" type="button" id="cargar-mapa"><svg><use href="#i-pin"/></svg>Mostrar mapa</button>
-            </div>
+            <p class="info__links"><a href="tel:+34937804266">937 80 42 66</a> · <a href="#donde">Ver mapa</a></p>
           </div>
         </div>
       </div>
@@ -589,48 +329,28 @@
 
 <footer class="footer">
   <div class="wrap">
+    <p class="footer__grande" aria-hidden="true">Viñas<span>.</span></p>
     <div class="footer__grid">
-      <div>
-        <a class="logo" href="#inicio">
-          <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="15" fill="#FBF6EE"/><use href="#i-paw" x="9" y="9" width="30" height="30" style="color:#1F4D3F"/></svg>
-          <span><b>Viñas</b><small>Clínica veterinaria</small></span>
-        </a>
-        <p style="margin-top:1rem;max-width:28rem">Centre Veterinari Viñas. Veterinaria de barrio en Terrassa. Perros y gatos, con trato cercano, honesto y precios justos.</p>
-      </div>
-      <div>
-        <h3>Contacto</h3>
-        <ul>
-          <li>Carrer de Pitàgores, 82, 08224 Terrassa</li>
-          <li><a href="tel:+34937804266">937 80 42 66</a></li>
-          <li><a class="js-cita" href="#cita">Pide cita</a></li>
-        </ul>
-      </div>
-      <div>
-        <h3>Legal</h3>
-        <ul>
-          <li><a href="legal/aviso-legal.html">Aviso legal</a></li>
-          <li><a href="legal/privacidad.html">Política de privacidad</a></li>
-          <li><a href="legal/cookies.html">Política de cookies</a></li>
-          <li><a href="legal/terminos.html">Términos y condiciones</a></li>
-          <li><button class="linklike" type="button" data-cookies-open>Configurar cookies</button></li>
-        </ul>
-      </div>
+      <div><p>Centre Veterinari Viñas. Veterinaria de barrio en Terrassa: perros y gatos, con trato cercano, honesto y precios justos.</p>
+        <p style="margin-top:.8rem"><a href="https://www.instagram.com/clinicaveterinariavinas/" target="_blank" rel="noopener">Instagram @clinicaveterinariavinas<span class="visually-hidden"> (se abre en una pestaña nueva)</span></a></p></div>
+      <div><h3>Contacto</h3><ul><li>Carrer de Pitàgores, 82, 08224 Terrassa</li><li><a href="tel:+34937804266">937 80 42 66</a></li><li><a class="js-cita" href="#cita">Pide cita</a></li></ul></div>
+      <div><h3>Legal</h3><ul><li><a href="legal/aviso-legal.html">Aviso legal</a></li><li><a href="legal/privacidad.html">Política de privacidad</a></li><li><a href="legal/cookies.html">Política de cookies</a></li><li><a href="legal/terminos.html">Términos y condiciones</a></li><li><button class="linklike" type="button" data-cookies-open>Configurar cookies</button></li></ul></div>
     </div>
-    <p class="footer__bottom">© <span id="anio">2026</span> Clínica Veterinaria Viñas · Terrassa</p>
+    <p class="footer__bottom">© <span id="anio">2026</span> Clínica Veterinaria Viñas · Terrassa · Fotos de muestra: Unsplash</p>
   </div>
 </footer>
 
-<!-- Barra de acciones en el móvil -->
+<a class="btn flota flota--amarilla js-cita" href="#cita"><svg aria-hidden="true"><use href="#i-cal"/></svg>Pide cita</a>
+
 <nav class="barra" aria-label="Acciones rápidas">
-  <a href="tel:+34937804266"><svg><use href="#i-phone"/></svg>Llamar</a>
-  <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Cl%C3%ADnica%20Veterinaria%20Vi%C3%B1as%20Terrassa" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>Cómo llegar</a>
-  <a class="barra__cta js-cita" href="#cita"><svg><use href="#i-cal"/></svg>Pide cita</a>
+  <a href="tel:+34937804266"><svg aria-hidden="true"><use href="#i-phone"/></svg>Llamar</a>
+  <a href="#tienda"><svg aria-hidden="true"><use href="#i-paw"/></svg>Tienda</a>
+  <a class="barra__cta js-cita" href="#cita"><svg aria-hidden="true"><use href="#i-cal"/></svg>Pide cita</a>
 </nav>
 
-<!-- Banner de cookies -->
 <div class="cookies" id="cookies" role="dialog" aria-modal="false" aria-labelledby="cookies-t" hidden>
   <h2 id="cookies-t">Tu privacidad</h2>
-  <p>Usamos cookies propias necesarias para que la web funcione. Con tu permiso, usaremos también cookies de análisis (para saber qué páginas se visitan) y el mapa de Google. Más información en la <a href="legal/cookies.html">política de cookies</a>.</p>
+  <p>Usamos cookies propias necesarias para que la web funcione. Con tu permiso, usaremos también cookies de análisis y el mapa de Google. Más información en la <a href="legal/cookies.html">política de cookies</a>.</p>
   <div class="cookies__prefs" id="cookies-prefs" hidden>
     <label class="check"><input type="checkbox" checked disabled> <span><strong>Necesarias</strong>: siempre activas.</span></label>
     <label class="check"><input type="checkbox" id="ck-analitica"> <span><strong>Análisis</strong>: estadísticas anónimas de visitas.</span></label>
