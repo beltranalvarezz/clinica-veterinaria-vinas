@@ -78,6 +78,20 @@ h2{font-size:clamp(2.3rem,5.4vw,4.4rem)}
 @media (max-width:980px){.bento{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:560px){.bento{grid-template-columns:1fr}.bento__t--grande,.bento__t--ancho{grid-column:auto;grid-row:auto;min-height:320px}}
 
+/* ---------- aseguradoras ---------- */
+.aseg{margin-top:1rem;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:1.5rem 3rem;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(1.4rem,3vw,2.4rem)}
+.aseg__cab{display:grid;grid-template-columns:auto 1fr;gap:.2rem 1rem;align-items:center}
+.aseg__ico{width:56px;height:56px;border-radius:18px;background:var(--acc-soft);color:var(--acc);display:grid;place-items:center}
+.aseg__ico svg{width:30px;height:30px}
+.aseg__num{display:flex;align-items:center;gap:.7rem}
+.aseg__num b{font-size:clamp(3.6rem,7vw,5.6rem);font-weight:800;letter-spacing:-.07em;line-height:.9;color:var(--ink)}
+.aseg__num span{font-weight:800;font-size:1.15rem;letter-spacing:-.03em;line-height:1.1}
+.aseg__txt{grid-column:1/-1;color:var(--muted);margin-top:.8rem;max-width:30rem}
+.aseg__lista{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem}
+.aseg__lista li{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:.55rem 1rem;font-weight:700;font-size:.95rem;transition:background .2s,color .2s}
+.aseg__lista li:hover{background:var(--ink);color:#fff}
+@media (max-width:860px){.aseg{grid-template-columns:1fr}}
+
 /* ---------- primera visita ---------- */
 .visita{background:var(--card);border-radius:44px;margin-inline:.75rem}
 .pasos{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;counter-reset:p}
@@ -106,6 +120,33 @@ h2{font-size:clamp(2.3rem,5.4vw,4.4rem)}
 .opis-h2{margin-bottom:1.8rem}
 .nota__top .ejemplo{margin-left:auto}
 .nota__num b{font-family:var(--body);letter-spacing:-.08em}
+
+/* ---------- dónde estamos ---------- */
+.donde{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:stretch;border-radius:44px;padding:clamp(1.2rem,3.5vw,3rem);color:#fff;
+  background:radial-gradient(90% 70% at 10% 0%,#24706B 0%,transparent 60%),radial-gradient(70% 60% at 100% 100%,#1B4F57 0%,transparent 60%),var(--ink)}
+.donde__txt{padding:clamp(.6rem,2vw,1.5rem) clamp(.4rem,1.5vw,1rem);display:flex;flex-direction:column;justify-content:center}
+.donde .kicker{color:#9FE3C8}
+.donde h2{font-size:clamp(2.5rem,5.2vw,4.6rem);line-height:.92;letter-spacing:-.06em;margin-bottom:.7rem}
+.donde__lead{color:#CFE2DE;font-size:1.15rem}
+.donde__datos{list-style:none;display:grid;gap:.7rem;margin:1.8rem 0}
+.donde__datos li{display:flex;gap:.9rem;align-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:.9rem 1rem;color:#CFE2DE}
+.donde__datos b{display:block;color:#fff}
+.donde__datos .v-ico{width:44px;height:44px;border-radius:14px;background:rgba(159,227,200,.16);color:#9FE3C8;display:grid;place-items:center;flex:none}
+.donde__datos svg{width:22px;height:22px}
+.donde__ctas{display:flex;flex-wrap:wrap;gap:.8rem}
+.donde__mapa{position:relative;aspect-ratio:auto;min-height:440px;border-radius:30px;padding:1.5rem;color:var(--ink);
+  background:
+    linear-gradient(28deg,transparent 46%,#FFD45C 46% 48.5%,transparent 48.5%),
+    linear-gradient(90deg,transparent calc(50% - 7px),#fff calc(50% - 7px) calc(50% + 7px),transparent calc(50% + 7px)) 0 0/180px 100%,
+    linear-gradient(0deg,transparent calc(50% - 6px),#fff calc(50% - 6px) calc(50% + 6px),transparent calc(50% + 6px)) 0 0/100% 140px,
+    #CFE8DE}
+.donde__mapa > div{background:#fff;border-radius:24px;padding:1.4rem 1.5rem;max-width:310px;box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+.donde__mapa p{color:var(--muted)}
+.donde__mapa p b{color:var(--ink);font-size:1.05rem}
+.donde__pin{width:58px;height:58px;margin:-3.6rem auto .9rem;border-radius:50% 50% 50% 8px;rotate:-45deg;background:var(--acc);color:#fff;display:grid;place-items:center;box-shadow:0 14px 30px -12px rgba(255,107,74,.8)}
+.donde__pin svg{width:28px;height:28px;rotate:45deg}
+.donde__mapa iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media (max-width:900px){.donde{grid-template-columns:1fr;border-radius:32px}.donde__mapa{min-height:340px}}
 
 /* ---------- cita ---------- */
 .cita-sec{background:var(--bg-2);border-radius:44px 44px 0 0}
