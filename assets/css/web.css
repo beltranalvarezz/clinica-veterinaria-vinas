@@ -115,6 +115,21 @@ h2{font-size:clamp(2.3rem,5.4vw,4.4rem)}
 .tienda__cta{margin-top:1.6rem}
 @media (max-width:980px){.productos{grid-template-columns:repeat(2,1fr)}}
 
+/* ---------- equipo ---------- */
+.equipo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr) minmax(0,.8fr);gap:1rem;align-items:end}
+.equipo__txt{align-self:center;padding-right:clamp(0rem,2vw,2rem)}
+.equipo__txt p{color:var(--muted);font-size:1.1rem;margin:1rem 0 1.6rem;max-width:26rem}
+.persona{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:.6rem .6rem 1.4rem}
+.persona__foto{position:relative;margin:0 0 1.1rem;aspect-ratio:4/5;border-radius:calc(var(--radius) - 8px);overflow:hidden;background:#CDEBDF;display:flex;align-items:flex-end;justify-content:center}
+.persona__foto--b{background:#FBE1D6}
+.persona__foto img{width:88%;height:auto;display:block;mix-blend-mode:multiply}
+.persona__aviso{position:absolute;top:.8rem;left:.8rem;margin:0}
+.persona h3{font-family:var(--body);font-weight:800;letter-spacing:-.04em;font-size:1.6rem;padding:0 .8rem}
+.persona__rol{color:var(--acc);font-weight:700;font-size:.92rem;padding:0 .8rem;margin:.15rem 0 .4rem}
+.persona p:not(.persona__rol){color:var(--muted);padding:0 .8rem}
+@media (max-width:980px){.equipo{grid-template-columns:1fr 1fr}.equipo__txt{grid-column:1/-1}}
+@media (max-width:560px){.equipo{grid-template-columns:1fr}}
+
 /* ---------- opiniones ---------- */
 .opis-sec{background:radial-gradient(ellipse 50% 60% at 6% 40%,#DDEFE8,transparent 70%),radial-gradient(ellipse 45% 55% at 96% 80%,var(--acc-soft),transparent 70%),var(--bg)}
 .opis-h2{margin-bottom:1.8rem}
