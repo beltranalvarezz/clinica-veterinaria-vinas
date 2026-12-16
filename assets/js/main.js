@@ -11,8 +11,13 @@ const CONFIG = Object.assign({
   telefono: '937 80 42 66',
   nombre: 'Clínica Veterinaria Viñas',
   mapa: 'Clínica Veterinaria Viñas, Carrer de Pitàgores 82, Terrassa',
-  // horario por día (0 = domingo): tramos en minutos desde las 00:00
-  horario: { 1: [[600, 810], [990, 1200]], 3: [[600, 810], [990, 1200]], 4: [[600, 810], [990, 1200]], 5: [[600, 810], [990, 1200]] },
+  // horario por día (0 = domingo): tramos en minutos desde las 00:00. Del cartel de la puerta (dic 2026):
+  // mañanas de 10:00 a 13:30 de lunes a viernes; tardes solo con cita; sábados cerrado
+  horario: { 1: [[600, 810]], 2: [[600, 810]], 3: [[600, 810]], 4: [[600, 810]], 5: [[600, 810]] },
+  // tramo en que, los días que abren, la web dice "por la tarde, solo con cita" en vez de "cerrado"
+  // (la clínica no ha dicho hasta qué hora dan citas por la tarde)
+  tardeConCita: [810, 1200],
+  urgencias: '609 845 534',
   clave: 'vinas-consent-v1',
 }, window.CLINICA || {}); // una página puede cambiar cualquier dato definiendo window.CLINICA antes de cargar este archivo
 
@@ -56,6 +61,9 @@ const CONFIG = Object.assign({
     if (tramo) {
       txt = `Abierto ahora · hasta las ${hhmm(tramo[1])}`;
       el.className = 'estado is-open';
+    } else if (hoy.length && CONFIG.tardeConCita && m >= CONFIG.tardeConCita[0] && m < CONFIG.tardeConCita[1]) {
+      txt = 'Por la tarde, solo con cita · Pídela online o llámanos';
+      el.className = 'estado is-closed';
     } else {
       let next = hoy.find(([a]) => a > m), cuando = 'hoy';
       if (!next) {

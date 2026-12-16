@@ -37,11 +37,11 @@ y `.htaccess`, que fuerza el HTTPS si algún día la web se sube a un hosting no
 | Qué | Dónde se cambia |
 |---|---|
 | WhatsApp, email o enlace de reservas | `CONFIG`, al principio de `assets/js/main.js` |
-| Horario real (Google y Pets & Vets no coinciden) | tabla `#horario` en `index.html` y `HORARIO` en `assets/js/main.js` |
+| Hasta qué hora dan citas por la tarde (el cartel solo dice «visites concertades») | `CONFIG.tardeConCita` en `assets/js/main.js` |
 | Razón social, NIF, email y nº de colegiada | `legal/aviso-legal.html` y `legal/privacidad.html` (marcado en amarillo) |
 | Precios "desde" de cada servicio y confirmar la lista | `index.html`, sección `#servicios` |
 | Plan Viñas: precios y contenido (ahora pone "Próximamente") | `index.html`, sección `#plan`, y `legal/terminos.html` |
-| Hospital 24 h que recomiendan para urgencias | `index.html`, sección `#urgencias` |
+| Si el teléfono de urgencias (609 845 534) es 24 h | `index.html`, pregunta de urgencias |
 | Fotos reales de Susana y Alba | crear `assets/imagenes/equipo/` y cambiar la sección `#equipo` de `index.html` |
 | Confirmar que es Pitàgores 82 (algunos directorios dicen 72) | toda la web |
 | Que siguen trabajando con todas las aseguradoras | `index.html` |
@@ -85,4 +85,6 @@ De la ficha petsnvets.es/perfil/centre-veterinari-vinas: nombre "Centre Veterina
 traumatología y ortopedia, fluidoterapia, final de vida, acceso por la B-40 y las aseguradoras (SantéVet, Petplan, Barkibu, Aon,
 Atlantis, Seguro Mascotas BBVA, Caja de Ingenieros, Cofidis, Fiatc, Kalibo, Miwuki, Mussap, RACC, Segurvet).
 Pets & Vets dice que abre de lunes a viernes de 10:00 a 13:30 y de 16:30 a 20:00 y el sábado de 10:00 a 13:30; Google Maps dice que
-cierra martes, sábado y domingo. La web usa el de Google hasta que la clínica lo confirme.
+cierra martes, sábado y domingo. Ninguno acierta: el cartel de la puerta (foto del 16 dic 2026, captura 17) dice mañanas de
+10:00 a 13:30, tardes solo con cita, sábados cerrado y urgencias en el 609 845 534; el martes abren (lo confirmó Beltrán).
+La web usa el horario del cartel.
