@@ -6,6 +6,9 @@
 const CONFIG = Object.assign({
   whatsapp: '34674605241', // TEMPORAL para la demo: número de Beltrán. Cambiar por el WhatsApp de la clínica (con prefijo, solo cifras)
   email: '',           // correo donde llegan las peticiones de cita (si no hay WhatsApp)
+  // n8n: dirección que recibe las citas (las guarda y avisa por Telegram). Si falla, se usa WhatsApp.
+  // Por ahora n8n solo está en el ordenador de Beltrán, así que solo se usa al abrir la web en local.
+  n8n: /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:5678/webhook/cita-vinas' : '',
   bookingUrl: '',      // enlace de la herramienta de reservas, si la contratan (abre en vez del formulario)
   ga4: '',             // ID de Google Analytics 4 (G-XXXXXXX). Solo se carga si el visitante acepta
   telefono: '937 80 42 66',
@@ -175,6 +178,17 @@ const CONFIG = Object.assign({
       const texto = `Hola, quiero pedir cita en ${CONFIG.nombre}.\n\n` +
         `Nombre: ${d.nombre}\nTeléfono: ${d.telefono}\nMascota: ${d.mascota} (${d.especie})\n` +
         `Motivo: ${d.motivo}\nPreferencia: ${d.franja}` + (d.mensaje ? `\n\n${d.mensaje}` : '');
+
+      if (CONFIG.n8n) {
+        const boton = $('button[type=submit]', form);
+        boton.disabled = true; msg.textContent = 'Enviando tu petición…';
+        fetch(CONFIG.n8n, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) })
+          .then(r => { if (!r.ok) throw new Error(r.status); })
+          .then(() => { msg.classList.add('ok'); msg.textContent = '¡Listo! Hemos recibido tu petición. Te llamaremos para confirmar la cita.'; form.reset(); })
+          .catch(() => { CONFIG.n8n = ''; boton.disabled = false; form.requestSubmit(); })
+          .finally(() => { boton.disabled = false; });
+        return;
+      }
 
       if (CONFIG.whatsapp) {
         window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
