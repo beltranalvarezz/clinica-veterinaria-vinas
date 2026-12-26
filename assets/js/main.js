@@ -79,6 +79,9 @@ const CONFIG = Object.assign({
       el.className = 'estado is-closed';
     }
     $('.estado__txt', el).textContent = txt;
+    // la tarjeta flotante de la portada solo se ve cuando la clínica está abierta de verdad
+    const chip = $('.hero__ui--estado');
+    if (chip) { chip.style.display = tramo ? '' : 'none'; if (tramo) chip.lastChild.textContent = `Abierto · hasta las ${hhmm(tramo[1])}`; }
     $$('#horario tr').forEach(tr => tr.classList.toggle('hoy', +tr.dataset.d === d));
   };
   pintarEstado(); setInterval(pintarEstado, 60000);
