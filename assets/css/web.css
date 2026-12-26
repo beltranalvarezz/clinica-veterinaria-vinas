@@ -208,3 +208,5 @@ h2{font-size:clamp(2.3rem,5.4vw,4.4rem)}
 .e404 h1{font-size:clamp(2rem,5vw,3.6rem);letter-spacing:-.055em;margin:1.4rem 0 .8rem}
 .e404 p:not(.e404__num){color:#CFE2DE;font-size:1.15rem;max-width:30rem;margin:0 auto 2rem}
 .logo small{white-space:nowrap}
+.menu-btn{flex:none}
+@media (max-width:360px){.logo small{letter-spacing:.04em;font-size:.6rem}}

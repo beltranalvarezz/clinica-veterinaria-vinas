@@ -70,7 +70,7 @@ imágenes ligeras y fuentes locales · velocidad (sin librerías) · contraste A
 enlaces revisados · validación del formulario · antispam (campo trampa + tiempo mínimo) · analítica solo con consentimiento ·
 una llamada a la acción: **Pide cita**.
 
-Revisión del 9 dic 2026, con el diseño ANTERIOR (hay que repetirla con el actual): Lighthouse en móvil 96 de rendimiento y 100 en accesibilidad, buenas prácticas y SEO; en escritorio, 100 en todo.
+Revisión del 26 dic 2026 (web publicada, móvil): Lighthouse 99 rendimiento, 97 accesibilidad (falta contraste en los botones coral), 100 buenas prácticas y 100 SEO. Revisión del 9 dic 2026, con el diseño ANTERIOR: Lighthouse en móvil 96 de rendimiento y 100 en accesibilidad, buenas prácticas y SEO; en escritorio, 100 en todo.
 Probada a 320, 375, 768 y 1440 px de ancho sin desbordes. Lo único sin activar es la analítica, porque falta el ID de GA4.
 
 ### Escena 3D con scroll ("Un día en Viñas"): versión antigua
